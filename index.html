@@ -1,366 +1,158 @@
-<!doctype html>
-<html lang="en">
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/favicon.svg"><meta name="description" content="Droneanalyse voor de Nederlandse akkerbouw. Bekijk planttelling, onkruiddetectie, gewasgroei en drainage op uw perceel."><title>Aerolytix — Perceelscan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e23;background:#f7f8f2;font:16px Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,textarea{font:inherit;border:0;background:none}header,nav,.row,.logo,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}header{height:92px;border-bottom:1px solid #ffffff4d}.logo{font-size:29px;font-weight:bold;letter-spacing:-1.6px;gap:10px}nav,button,a{font-size:15px;font-weight:600}nav{gap:34px}nav a:hover,footer a:hover{color:#cdfa72}main,section,footer{padding:0 6.5vw}main{background:linear-gradient(90deg,#071d16e8,transparent 83%),linear-gradient(0deg,#071e17a8,transparent 37%,#071e1755),url(assets/field.webp) center 46%/cover;color:white;display:flex;flex-direction:column;min-height:clamp(670px,83svh,940px)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:21px;padding:17px 24px;border-radius:40px;background:#cef777;color:#142c1f;font-weight:600}.btn:hover{background:#e2ffa3}.btn:after{content:'↗';font-size:19px;line-height:1}header .btn{padding:13px 20px}.tag,small{font: bold 12px monospace;text-transform:uppercase;letter-spacing:1.55px}.tag:before{content:'';display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}.tag{color:#46704a}main .tag{color:#cdf982}article{margin:auto 0;padding:72px 0}h1,h2,h3{font-weight:500;letter-spacing:-.058em;margin:24px 0;line-height:1.03}h1{font-size:clamp(62px,6.1vw,110px)}em{color:#cff78b;font-family:Georgia;font-weight:400}h2{font-size:clamp(40px,4vw,70px)}h3{font-size:30px}p{line-height:1.55;font-size:18px;color:#516258;max-width:49ch}article p{color:#f2f5ee;margin:0 0 32px;max-width:48ch}.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.link{border-bottom:1px solid;padding:7px 0}.bottom{padding:24px 0;color:#eee}.bottom span{display:flex;align-items:center;gap:10px}section{padding-block:90px;display:grid;grid-template-columns:4fr 6fr;gap:6vw;align-items:center}.map{position:relative;border-radius:18px;overflow:hidden;height:390px;background:#355533}.map canvas,.map input{position:absolute;width:100%;height:100%;margin:0;inset:0}.map input{opacity:0;cursor:ew-resize}.map:focus-within{outline:3px solid olive}.map small{position:absolute;top:18px;left:18px;background:#102c21de;padding:9px 13px;border-radius:6px;color:white}.map small+small{left:auto;right:18px}#bar{height:100%;width:2px;background:white;left:50%;position:absolute}#bar:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;line-height:44px;width:44px;text-align:center;border-radius:50%;font-size:24px}.note{font-size:13px}#services{display:block;background:#e8eee3}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.cards div{border-top:1px solid #9cac98;padding-top:24px;margin-top:24px}#contact,footer{background:#112e24;color:white}#contact p, #contact .tag{color:#cfdfc9}form{display:grid;gap:16px}input,textarea{width:100%;padding:16px;background:#ffffff10;color:white;border:1px solid #ffffff55;border-radius:9px;margin-top:7px}footer{padding-block:32px;border-top:1px solid #ffffff33;flex-wrap:wrap}dialog{border:none;border-radius:18px;padding:34px;max-width:min(560px,92vw);color:#132e20}dialog::backdrop{background:#001b16aa}dialog button{float:right;font-size:26px}#summary{white-space:pre-wrap;overflow-wrap:anywhere}#menu{display:none}
+@media(max-width:960px){nav{display:none}#menu{display:block;font-size:23px}nav.open{display:grid;position:absolute;top:78px;background:#142e23;padding:30px;width:87%;z-index:3;border-radius:14px}header .btn{display:none}section,.cards{grid-template-columns:1fr}section{padding-block:55px}.row{gap:12px}.bottom small{font-size:10px;letter-spacing:.7px}h1{font-size:clamp(42px,8.7vw,72px)}main{background-position:66% center;min-height:710px}article{padding:120px 0 48px}article p{font-size:17px}.map{height:300px}.logo{font-size:25px}header{height:76px}.actions{gap:13px}.bottom small:last-child{display:none}}
+@media print{body>*:not(dialog){display:none!important}dialog{position:static}dialog button{display:none}}
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-    content="Drone-based crop intelligence for farmers in the Netherlands: orthomosaics, plant counts, weed detection, waterlogging detection, and vegetation indices from RGB, multispectral, and thermal imagery." />
-  <meta name="theme-color" content="#FAFCFB" />
-  <title>Aerolytix — Precision Drone Analytics</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+@media(min-width:961px){.cards{grid-template-columns:repeat(4,1fr);gap:2.6vw}}
+#demo{background:#16382b;color:white;scroll-margin-top:12px}
+#demo p{color:#d1dfd7}#demo .tag{color:#cef777}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.modes button{padding:10px 15px;border:1px solid #799483;border-radius:28px;font-size:14px}
+.modes [aria-pressed=true]{background:#cef777;color:#16382b;border-color:#cef777}
+#plot{width:100%;display:block;border-radius:15px}
+#demo label{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+#demo input{width:19px;height:19px;accent-color:#cef777;margin:0}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+.key span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid #cdfc69;border-radius:50%}
+.key .gap:before{border-color:#ffb65c;border-radius:2px}
+.key .weed:before{border-color:#ff898d}
+#demo [hidden]{display:none}
+#demo strong{font-size:30px;font-weight:500;letter-spacing:-1px}
 
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
-</head>
-
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="topbar">
-    <div class="container topbar__inner">
-      <div class="brand">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-          class="brand__icon">
-          <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" fill="#1B8044" />
-          <path d="M12 16L7 11L8.4 9.6L12 13.2L18.6 6.6L20 8L12 16Z" fill="#FAFCFB" />
-        </svg>
-        <span class="brand__name">Aerolytix</span>
-      </div>
-
-      <nav class="topbar__nav">
-        <a href="#services">Platform</a>
-        <a href="#sensors">Sensors</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#deliverables">Deliverables</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <a class="btn btn--primary" href="#contact">Request Demo</a>
-
-      <button class="menu-btn" data-menu-open type="button" aria-haspopup="dialog" aria-controls="menuDialog">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round">
-          <line x1="4" y1="8" x2="20" y2="8"></line>
-          <line x1="4" y1="16" x2="20" y2="16"></line>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <dialog class="menu" id="menuDialog" aria-label="Site menu">
-    <div class="menu__inner">
-      <button class="menu__close" type="button" data-menu-close aria-label="Close menu">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
-      </button>
-      <nav class="menu__nav">
-        <a class="menu__link" href="#services">Platform</a>
-        <a class="menu__link" href="#sensors">Sensors</a>
-        <a class="menu__link" href="#workflow">Workflow</a>
-        <a class="menu__link" href="#deliverables">Deliverables</a>
-        <a class="menu__link" href="#faq">FAQ</a>
-        <a class="btn btn--primary" href="#contact">Request Demo</a>
-      </nav>
-    </div>
-  </dialog>
-
-  <main id="main">
-    <section class="hero">
-      <div class="container hero__container">
-
-        <div class="hero__content">
-          <div class="badge">Precision Drone Analytics</div>
-          <h1 class="hero__headline">
-            Unlock Your Farm's Potential with <span>Aerial Intelligence.</span>
-          </h1>
-          <p class="hero__sub">
-            Optimize crop health, increase yields, and make data-driven decisions with our advanced aerial drone
-            insights platform across the Netherlands.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--large" href="#contact">Request Demo</a>
-            <a class="btn btn--secondary btn--large" href="#services">Explore Features</a>
-          </div>
-          <div class="hero__metrics">
-            <div class="metric">
-              <span class="metric__value">98.5%</span>
-              <span class="metric__label">Coverage Accuracy</span>
-            </div>
-            <div class="metric">
-              <span class="metric__value">&lt;48h</span>
-              <span class="metric__label">Data Turnaround</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero__visual">
-          <div class="mock-dashboard">
-            <img src="assets/hero-bg.png" alt="Aerial farm view" class="mock-dashboard__img" />
-            <!-- Mock UI Overlays -->
-            <div class="ui-overlay ui-overlay--box" style="top: 45%; left: 30%; width: 25%; height: 35%;">
-              <div class="ui-overlay__label">ZONE 3: CORN | 96% HEALTHY</div>
-              <div class="ui-overlay__border"></div>
-            </div>
-            <div class="ui-overlay ui-overlay--stress" style="top: 60%; left: 65%; width: 15%; height: 25%;">
-              <div class="ui-overlay__label ui-overlay__label--alert">WATER STRESS DETECTED</div>
-              <div class="ui-overlay__blob"></div>
-            </div>
-
-            <div class="ui-panel ui-panel--metrics">
-              <div class="ui-stat">
-                <div class="ui-stat__label">Est. Plant Count</div>
-                <div class="ui-stat__val">142,500</div>
-              </div>
-              <div class="ui-stat">
-                <div class="ui-stat__label">Stress Area</div>
-                <div class="ui-stat__val alert-text">0.2 ha</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section bg-light" id="services">
-      <div class="container">
-        <div class="section__header text-center">
-          <span class="kicker">Core Use-Cases</span>
-          <h2 class="h2">Actionable layers for better yield.</h2>
-          <p class="lead">We translate complex aerial imagery into clear, actionable maps so you can act exactly where
-            needed.</p>
-        </div>
-
-        <div class="grid grid-3">
-          <article class="feature-card">
-            <div class="feature-card__icon">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </div>
-            <h3 class="feature-card__title">Plant Counting</h3>
-            <p class="feature-card__text">Verify emergence and stand density, spot skips and clusters, and compare zones
-              across a field.</p>
-            <ul class="check-list">
-              <li>Counts & density heatmap</li>
-              <li>Row/zone segmentation</li>
-            </ul>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-card__icon">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-              </svg>
-            </div>
-            <h3 class="feature-card__title">Weed Detection</h3>
-            <p class="feature-card__text">Identify weed pressure early to optimize scouting routes and apply treatments
-              only where needed.</p>
-            <ul class="check-list">
-              <li>Weed probability map</li>
-              <li>Priority zones for scouting</li>
-            </ul>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-card__icon">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-              </svg>
-            </div>
-            <h3 class="feature-card__title">Waterlogging & Stress Detection</h3>
-            <p class="feature-card__text">Utilize early stress identification via NDVI and a radiometric thermal
-              snapshot to detect hidden moisture anomalies and nutrient deficiencies before visual symptoms appear.</p>
-            <ul class="check-list">
-              <li>Early stress identification</li>
-              <li>Thermal snapshot & NDVI</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sensors">
-      <div class="container container--split">
-        <div class="split-content">
-          <span class="kicker">Technology Stack</span>
-          <h2 class="h2">The right sensors for the right problem.</h2>
-          <p class="p-text">We don't just fly standard cameras. We deploy specialized platforms fitted with
-            multispectral and thermal imaging technology to gain deep biological insights you can't see with the naked
-            eye.</p>
-
-          <div class="sensor-list">
-            <div class="sensor-item">
-              <h4 class="sensor-item__title">RGB High-Resolution</h4>
-              <p class="sensor-item__desc">Great for orthomosaics, visual inspection, and counting row crops with
-                absolute clarity.</p>
-            </div>
-            <div class="sensor-item">
-              <h4 class="sensor-item__title">Multispectral (NDVI)</h4>
-              <p class="sensor-item__desc">Detects plant vigor and stress patterns before they are visible in the green
-                spectrum using near-infrared bands.</p>
-            </div>
-            <div class="sensor-item">
-              <h4 class="sensor-item__title">Thermal Radiometric</h4>
-              <p class="sensor-item__desc">Identify temperature anomalies to spot hidden water stress, irrigation leaks,
-                or compacted soil zones.</p>
-            </div>
-          </div>
-        </div>
-        <div class="split-visual border-radius-lg"
-          style="height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #e0e6e2;">
-          <img src="assets/sensor-drone.png" alt="Agriculture drone with multispectral sensor"
-            style="width: 100%; height: 100%; object-fit: cover;" />
-        </div>
-      </div>
-    </section>
-
-    <section class="section bg-dark text-white" id="workflow">
-      <div class="container">
-        <div class="section__header text-center text-white">
-          <span class="kicker text-white-muted">How It Works</span>
-          <h2 class="h2">From flight to insight.</h2>
-        </div>
-
-        <div class="workflow-grid">
-          <div class="workflow-step">
-            <div class="workflow-step__num">01</div>
-            <h4 class="workflow-step__title">Plan</h4>
-            <p class="workflow-step__desc">We confirm boundaries, crop stage, and desired outcomes.</p>
-          </div>
-          <div class="workflow-step">
-            <div class="workflow-step__num">02</div>
-            <h4 class="workflow-step__title">Capture</h4>
-            <p class="workflow-step__desc">Precision flight using automated drones optimized for weather timing.</p>
-          </div>
-          <div class="workflow-step">
-            <div class="workflow-step__num">03</div>
-            <h4 class="workflow-step__title">Process</h4>
-            <p class="workflow-step__desc">Machine learning converts gigabytes of data into actionable layers.</p>
-          </div>
-          <div class="workflow-step">
-            <div class="workflow-step__num">04</div>
-            <h4 class="workflow-step__title">Deliver</h4>
-            <p class="workflow-step__desc">Load tailored GeoTIFFs or PDFs straight into your agronomy tools.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container container--narrow">
-        <div class="section__header text-center">
-          <h2 class="h2">Frequently Asked Questions</h2>
-        </div>
-
-        <div class="accordion">
-          <details class="accordion__item" name="faq">
-            <summary class="accordion__title">What do you need from me to start?</summary>
-            <div class="accordion__content">
-              Farm location (or coordinates), approximate field size, crop type, and the decision you want to support
-              (counting, weeds,
-              water, monitoring). If you have target dates (e.g. specific growth stage), include them.
-            </div>
-          </details>
-          <details class="accordion__item" name="faq">
-            <summary class="accordion__title">How accurate are the plant counts?</summary>
-            <div class="accordion__content">
-              Accuracy depends on crop stage, canopy closure, and image resolution. We typically see 95%+ accuracy for
-              row crops pre-canopy closure. We’ll recommend the right timing.
-            </div>
-          </details>
-          <details class="accordion__item" name="faq">
-            <summary class="accordion__title">Can you deliver files for GIS / farm platforms?</summary>
-            <div class="accordion__content">
-              Yes. We deliver PDF for sharing, plus geospatial formats like GeoTIFF and shapefiles so you can load
-              layers directly.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section bg-light border-top" id="contact">
-      <div class="container container--split">
-        <div class="contact-info">
-          <h2 class="h2">Ready to optimize your yield?</h2>
-          <p class="p-text">Tell us about your field and goals. We respond within 24 hours to schedule a consultation
-            flight.</p>
-
-          <div class="contact-methods">
-            <div class="contact-method">
-              <strong>Email:</strong>
-              <a href="mailto:info@aerolytix.nl">info@aerolytix.nl</a>
-            </div>
-            <div class="contact-method">
-              <strong>Phone:</strong>
-              <a href="tel:+31657628202">+31 6 57628202</a>
-            </div>
-            <div class="contact-method">
-              <strong>Location:</strong>
-              <span>Netherlands</span>
-            </div>
-          </div>
-        </div>
-        <div class="contact-form-wrapper">
-          <form class="lead-form" id="leadForm">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" required placeholder="Jane Doe" />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="jane@farm.nl" />
-            </div>
-            <div class="form-group">
-              <label for="location">Farm Location</label>
-              <input type="text" id="location" name="location" placeholder="e.g. Flevoland" />
-            </div>
-            <div class="form-group">
-              <label for="message">What do you want to achieve?</label>
-              <textarea id="message" name="message" required rows="4"
-                placeholder="Crop, field size, and area of interest..."></textarea>
-            </div>
-            <button type="submit" class="btn btn--primary btn--full">Send Inquiry via Email</button>
-            <p class="form-hint">This form opens your email client directly.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__container">
-      <div class="footer__brand">
-        <span class="footer__logo">AEROLYTIX</span>
-        <p class="footer__tagline">Precision crop intelligence from the sky.</p>
-      </div>
-      <div class="footer__links">
-        <a href="#services">Platform</a>
-        <a href="#sensors">Sensors</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-    <div class="container">
-      <div class="footer__bottom">
-        <span>&copy; 2026 Aerolytix. All rights reserved.</span>
-        <a href="#" data-scroll-top class="back-to-top">Back to top &uarr;</a>
-      </div>
-    </div>
-  </footer>
-</body>
-
-</html>
+ #growth{display:block;background:#eef2e7}
+ #growth .modes button{color:#14382a;border-color:#94a88f}
+ #growth button[aria-pressed=true]{background:#173e30;color:white}
+ #growth .row{flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.pair figure{margin:0;position:relative}
+.pair canvas{width:100%;border-radius:16px;display:block}
+.pair figcaption{position:absolute;left:4%;top:6%;background:#102e24e8;color:white;border-radius:6px;padding:8px 12px;font:14px monospace}
+ #growth p{max-width:76ch}
+.scale{display:flex;align-items:center;gap:12px;font:14px monospace}
+.scale i{height:10px;width:min(34vw,220px);background:linear-gradient(90deg,#d97e33,#f6d766,#93bf50,#318344,#094635);border-radius:8px}
+@media(max-width:650px){.pair{gap:6px}.pair figcaption{font-size:11px;padding:4px}.pair canvas{border-radius:8px}}
+#water{display:block;background:#103732;color:white}#water .tag{color:#cef777}#water p{color:#d2e0d9;max-width:76ch}#water .row{flex-wrap:wrap}#water i{background:linear-gradient(90deg,#293984,#368cca,#70d5be,#ffe589,#f18544,#b22d47)}
+</style>
+<main><header><a class="logo" href="#"><svg width="37" height="35" viewBox="0 0 40 36" fill="#cef777"><path d="M0 33 17 2h7L8 33zm13 0 13-24 4 8-9 16zm13 0 7-12 7 12z"/></svg>Aerolytix</a>
+<nav onclick="this.classList.remove('open')"><a href="#services">Diensten|Services</a><a href="#maps">Voorbeeld|Field example</a><a href="#about">Over ons|About us</a><a href="#contact">Contact</a></nav>
+<div class="row"><button id="lang">NL / EN</button><a class="btn" href="#contact">Offerte aanvragen|Get a quote</a><button id="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></div></header>
+<article><div class="tag">Droneanalyse voor de akkerbouw|Drone analytics for growers</div>
+<h1>Waar heeft uw gewas<br><em>extra aandacht nodig?</em></h1>
+<p>Met dronebeelden brengen we verschillen in opkomst en groei in kaart. Zo ziet u waar u het beste als eerste kunt gaan kijken.|We map differences in crop emergence and growth with drone imagery, so you know where to inspect your field first.</p>
+<div class="actions"><a class="btn" href="#contact">Vraag een perceelscan aan|Request a field scan</a><button class="link" onclick="report.showModal()">Bekijk voorbeeldrapport ↗|View sample report ↗</button></div></article>
+<div class="row bottom"><small>↓　 Ontdek de analyse|↓　 Explore the analysis</small><small>⌖　 Nederland　 /　 RGB + NDVI + Thermal|⌖　 Netherlands　 /　 RGB + NDVI + Thermal</small></div></main>
+<section id="maps"><div><div class="tag">Interactief voorbeeld|Interactive example</div><h2>Eén perceel,<br>twee beelden.</h2><p>Verschuif de lijn. De oranje plekken rechts geven een lagere vegetatie-index aan. Kijk links of u ook open plekken tussen de planten ziet.|Drag the divider. Orange areas on the right indicate a lower vegetation index. Check the left image for gaps between plants.</p><button class="link" onclick="report.showModal()">Lees de veldanalyse ↗|Read the field analysis ↗</button></div>
+<div><div class="map"><canvas id="rgb"></canvas><canvas id="nd"></canvas><small>RGB</small><small>NDVI</small><div id="bar"></div><input id="slide" aria-label="RGB / NDVI" type="range" value="50"></div><p class="note">Simulatie van een aardappelperceel · Geen meetgegevens|Simulated potato field · Illustrative data only</p></div></section>
+<section id="services"><div class="tag">Diensten|Services</div><h2>Wat wilt u onderzoeken?|What would you like to check?</h2>
+<div class="cards"><div><small>01 / RGB</small><h3>Planttelling|Plant Counting</h3><p>Tel opgekomen planten, bekijk de dichtheid per hectare en vind gaten in de rijen.|Count emerged plants, estimate density per hectare and locate gaps in rows.</p><a class="link" href="#demo" onclick="mode(false)">Bekijk telling ↓|See counts ↓</a></div>
+<div><small>02 / RGB</small><h3>Onkruiddetectie|Weed Detection</h3><p>Bekijk waar mogelijk onkruid tussen de rijen groeit en bepaal waar u eerst wilt controleren.|Locate suspected weeds between crop rows and prioritise field checks.</p><a class="link" href="#demo" onclick="mode(true)">Bekijk onkruidkaart ↓|See weed map ↓</a></div><div><small>03 / NDVI + NDRE</small><h3>Gewasgroei|Crop growth</h3><p>Vergelijk zones binnen uw perceel en volg de ontwikkeling met een tweede vlucht.|Compare areas of your field and track changes with a second flight.</p><a class="link" href="#growth">Vergelijk vluchten ↓|Compare flights ↓</a></div><div><small>04 / THERMAL</small><h3>Water en drainage|Water and drainage</h3><p>Gebruik temperatuurverschillen om gericht te controleren op droogte of wateroverlast.|Use temperature differences to target field checks for dry or waterlogged soil.</p><a class="link" href="#water">Bekijk waterkaarten ↓|Explore water maps ↓</a></div></div></section>
+<section id="demo"><div><div class="tag">Demo · 18 m²</div>
+<div class="count"><h2>Planttelling|Plant Counting</h2><strong>90 / 96</strong><p>90 planten op 96 geplande plekken. Dat is 93,75% opkomst en een lokale dichtheid van 50.000 planten per hectare.|90 plants at 96 planned positions. That gives 93.75% emergence and a local density of 50,000 plants per hectare.</p><p>De oranje vakken markeren zes lege plekken. Controleer of er nog planten opkomen.|Orange squares mark six gaps. Check those spots for late emergence.</p></div>
+<div class="weeds" hidden><h2>Onkruiddetectie|Weed Detection</h2><strong>4 controlezones|4 inspection zones</strong><p>De roze cirkels markeren mogelijke onkruidhaarden tussen de rijen. Begin rechtsboven bij de grootste groep.|Pink circles mark suspected weed patches between rows. Start with the largest cluster in the upper right.</p><p>Controleer ter plaatse om welke planten het gaat voordat u een behandeling overweegt.|Confirm the species in the field before considering treatment.</p></div>
+<a class="link" href="#contact">Bespreek uw perceel ↗|Discuss your field ↗</a></div>
+<div><div class="modes"><button aria-pressed="true" onclick="mode(false)">Planttelling|Plant Counting</button><button aria-pressed="false" onclick="mode(true)">Onkruiddetectie|Weed Detection</button></div>
+<canvas id="plot" width="960" height="480" aria-label="Demo · 18 m²"></canvas>
+<div class="key"><label><input id="marks" type="checkbox" checked onchange="drawPlot()"><b>Markeringen|Markers</b></label><span class="count">Plant|Crop</span><span class="count gap">Lege plek|Gap</span><span class="weeds weed" hidden>Mogelijk onkruid|Suspected weeds</span></div>
+<p class="note">Gesimuleerd perceel · Geen echte telling of detectie|Simulated field · Illustrative counts and detections only</p></div></section>
+<section id="growth">
+<div class="tag">03 / Gewasgroei · Simulatie|03 / Crop growth · Simulation</div>
+<h2>Wat verandert er in 14 dagen?|What changes in 14 days?</h2>
+<div class="row"><div class="modes"><button aria-pressed="true" onclick="growthView(0)">Winterveldbonen|Winter beans</button><button aria-pressed="false" onclick="growthView(1)">Wintertarwe|Winter wheat</button></div><div class="scale">NDVI 0.30<i></i>0.90</div></div>
+<div class="pair"><figure><canvas width="640" height="400" id="early" aria-label="NDVI 05/06"></canvas><figcaption>05 / 06</figcaption></figure><figure><canvas width="640" height="400" id="late" aria-label="NDVI 19/06"></canvas><figcaption>19 / 06</figcaption></figure></div>
+<div aria-live="polite">
+<div class="observation"><h3>De achterstand wordt kleiner|The gap narrows</h3><p>Op 5 juni is de NDVI in de gemarkeerde zone lager dan in de rest van het perceel. Twee weken later is het verschil bijna verdwenen. Controleer in het veld of de bonen de bodem nu beter bedekken of dat er ook onkruid groeit.|On 5 June, NDVI in the marked zone is lower than in the surrounding field. Two weeks later the gap has nearly closed. Check whether the beans now cover more ground or weeds are contributing to the signal.</p></div>
+<div class="observation" hidden><h3>Een strook blijft achter|One strip still lags behind</h3><p>De NDVI stijgt in het grootste deel van het tarweperceel. In de gemarkeerde strook blijft de waarde lager. Vergelijk daar de standdichtheid en het bodemvocht met die van de naastgelegen rijen.|NDVI rises across most of the wheat field. The marked strip still has lower values. Compare plant density and soil moisture there with the neighbouring rows.</p></div></div>
+<p class="note">Beide kaarten gebruiken dezelfde schaal. De data en waarden zijn fictief. NDVI meet geen opbrengst.|Both maps use the same scale. Dates and values are illustrative. NDVI does not measure yield.</p>
+<a class="link" href="#contact">Bespreek een vervolgvlucht ↗|Discuss a follow-up flight ↗</a></section>
+<section id="water"><div class="tag">04 / Water en drainage · Simulatie|04 / Water and drainage · Simulation</div><h2>Waar wijkt de temperatuur af?|Where does temperature differ?</h2>
+<div class="row"><div class="modes"><button aria-pressed="true" onclick="waterView(0)">Na regen|After rain</button><button aria-pressed="false" onclick="waterView(1)">Beregening|Irrigation</button></div><div class="scale">16°C<i></i>32°C</div></div>
+<div class="pair"><figure><canvas width="640" height="400" id="visibleMap" aria-label="RGB"></canvas><figcaption>RGB</figcaption></figure><figure><canvas width="640" height="400" id="heatMap" aria-label="Thermal"></canvas><figcaption>Thermal</figcaption></figure></div>
+<div aria-live="polite"><div class="hydro"><h3>Een koelere plek na regen|A cooler patch after rain</h3><p>De blauwe zone links onderin is koeler dan de omgeving. Controleer of hier water blijft staan na regen en of de afvoer vrij is. Vergelijk met een hoger deel van het perceel.|The blue zone at lower left is cooler than its surroundings. Check for standing water after rain and inspect drainage outlets. Compare with higher ground in the same field.</p></div>
+<div class="hydro" hidden><h3>Een warme strook na beregening|A warm strip after irrigation</h3><p>De oranje strook rechts valt op in het warmtebeeld. Vergelijk het bodemvocht binnen en buiten de strook en controleer de overlap van de sproeiers.|The orange strip on the right stands out in the thermal image. Compare soil moisture inside and outside the strip and check sprinkler overlap.</p></div></div>
+<p class="note">Gesimuleerde oppervlaktetemperatuur. Ook schaduw en gewasbedekking beïnvloeden het beeld. Bevestig de oorzaak in het veld.|Simulated surface temperatures. Shade and canopy cover also affect the image. Verify the cause in the field.</p>
+<a class="link" href="#contact">Bespreek een thermische scan ↗|Discuss a thermal scan ↗</a></section><section id="about"><div><div class="tag">Over Aerolytix|About Aerolytix</div><h2>Een scan van één perceel.|Start with one field.</h2></div><div><p>Ik ben Max, oprichter van Aerolytix in Amstelveen. Samen bepalen we welke vraag u wilt beantwoorden en wanneer we het beste kunnen vliegen.|I’m Max, founder of Aerolytix in Amstelveen. Together we’ll choose a field question and the best time to fly.</p><p>U ontvangt een kaart met controlepunten en een PDF-rapport. We bespreken de resultaten samen. De prijs hangt af van de locatie, oppervlakte en gewenste analyse. U krijgt vooraf een offerte, zonder abonnement.|You receive a map with inspection points and a PDF report. We review the findings together. Pricing depends on location, area and analysis. We quote in advance, with no subscription.</p></div></section>
+<section id="contact"><div><div class="tag">Contact</div><h2>Vertel ons over uw perceel.|Tell us about your field.</h2><p>Demo · Uw gegevens worden niet verzonden.|Demo · Your details will not be sent.</p></div>
+<form><label>Naam|Name<input required></label><label>E-mail<input type=email required></label><label>Plaats of postcode|Town or postcode<input required></label><label>Gewas en oppervlakte (ha)|Crop and area (ha)<input required></label><label>Wat wilt u onderzoeken?|What would you like to check?<textarea></textarea></label><button class="btn">Bekijk aanvraag|Preview request</button></form></section>
+<footer><strong>Aerolytix</strong><a href="mailto:info@aerolytix.nl">info@aerolytix.nl</a><a href="tel:+31657628202">+31 6 57628202</a><a href="#">↑</a></footer>
+<dialog id="report"><button onclick="report.close()" aria-label="Close">×</button><div class="tag">Aerolytix / Demo</div><h3>Veldrapport · Aardappelen|Field report · Potatoes</h3><p>01　In het noordoosten valt een zone met lagere NDVI samen met gaten in de rijen.|01　In the northeast, a lower NDVI zone overlaps with gaps in the rows.</p><p>02　Vergelijk het aantal planten op tien meter rij in deze zone met een gelijk stuk in het groene midden van het perceel.|02　Count plants along ten metres of row here and compare with the same length in the green centre of the field.</p><p>03　Controleer ook de bodemvochtigheid. De kaart alleen verklaart de oorzaak niet.|03　Check soil moisture too. The map alone cannot establish the cause.</p><button class="link" onclick="window.print()">Afdrukken / PDF|Print / PDF</button></dialog>
+<dialog id="preview"><button onclick="preview.close()">×</button><h3>Demo</h3><p id="summary"></p><p>Niet verzonden|Not sent</p></dialog>
+<script>
+const $=q=>document.querySelector(q),walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),words=[];
+while(walker.nextNode()){let t=walker.currentNode;if(t.parentNode.tagName!='SCRIPT'&&t.data.includes('|'))words.push([t,t.data.split('|')])}
+let en=0,hero=$('h1').innerHTML,mapTitle=$('#maps h2').innerHTML;
+function translate(){words.forEach(([t,a])=>t.data=a[en]);document.documentElement.lang=en?'en':'nl';$('h1').innerHTML=en?'Where does your crop<br><em>need attention?</em>':hero;$('#maps h2').innerHTML=en?'One field,<br>two views.':mapTitle;lang.textContent=en?'EN / NL':'NL / EN'}
+lang.onclick=()=>{en=1-en;translate()};translate()
+$('form').onsubmit=e=>{e.preventDefault();summary.textContent=Array.from(e.target.querySelectorAll('input,textarea')).map(i=>i.parentNode.firstChild.data+' — '+i.value).join('\n');preview.showModal()}
+for(let c of [rgb,nd]){
+let w=c.width=960,h=c.height=600,ctx=c.getContext('2d'),im=ctx.createImageData(w,h)
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+let x=i/w,y=j/h,r=i+j*.47+4*Math.sin(y*4),noise=Math.random(),z=Math.exp(-((x-.74)**2*58+(y-.29)**2*36))+.85*Math.exp(-((x-.23)**2*45+(y-.72)**2*30))+.085*Math.sin(x*32+y*14)+.055*Math.cos(y*41-x*31)+.03*Math.sin(x*160+y*70),a=Math.max(0,Math.min(1,z)),line=Math.cos(r*.39),d=r%242,track=d<6||Math.abs(d-35)<3,f=track?.46:.76+.33*noise+.15*line
+let col=c==rgb?(line+noise*.75<2*a-.52?[153,115,72]:[79,128,40]):[32+Math.min(210,a*355),138+105*a-134*a*a,75-52*a]
+for(let k=0;k<3;k++)im.data[4*(j*w+i)+k]=col[k]*(c==rgb?f:.9+f*.12);im.data[4*(j*w+i)+3]=255}
+ctx.putImageData(im,0,0)}
+slide.oninput=()=>{bar.style.left=slide.value+'%';nd.style.clipPath='inset(0 0 0 '+slide.value+'%)'};slide.oninput()
+let weedMode=false
+function mode(b){
+ weedMode=b
+ document.querySelectorAll('#demo .count').forEach(e=>e.hidden=b)
+ document.querySelectorAll('#demo .weeds').forEach(e=>e.hidden=!b)
+ document.querySelectorAll('.modes button').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===Number(b))))
+ $('#marks').checked=true;drawPlot()
+}
+function drawPlot(){
+ const g=$('#plot').getContext('2d'),on=$('#marks').checked
+ let seed=711,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ g.fillStyle='#624b36';g.fillRect(0,0,960,480)
+ for(let y=0;y<480;y++){g.fillStyle='rgba(20,12,4,'+(.22+.17*Math.cos(y*Math.PI/30)+rand()*.07)+')';g.fillRect(0,y,960,1)}
+ for(let i=0;i<58000;i++){g.fillStyle=rand()<.5?'#e7b88933':'#150b0344';g.fillRect(rand()*960,rand()*480,rand()*6,rand()*3)}
+ function plant(x,y,r){
+ for(let j=0;j<12;j++){let t=j*2.4+rand()*.4,l=r*(1-j*.044)*(.8+rand()*.42)
+ g.beginPath();g.ellipse(x+Math.cos(t)*l*.52,y+Math.sin(t)*l*.52,l*.58,l*.29,t,0,7);g.fillStyle='hsl('+(82+rand()*22)+' 53% '+(20+j*2+rand()*9)+'%)';g.fill();g.strokeStyle='#1b351d66';g.lineWidth=1;g.stroke()}}
+ function ring(x,y,r,col){g.beginPath();g.arc(x,y,r,0,7);g.lineWidth=3;g.strokeStyle=col;g.stroke()}
+ for(let i=0;i<96;i++){
+ let x=i%12*80+40+rand()*10-5,y=Math.floor(i/12)*60+28+rand()*5,gap=[6,18,32,49,66,79].includes(i)
+ if(!gap)plant(x,y,16+rand()*8)
+ if(on&&!weedMode){if(gap){g.lineWidth=3;g.strokeStyle='#ffb65c';g.strokeRect(x-19,y-19,38,38)}else ring(x,y,25,'#cdfc69')}}
+ for(let [x,y,r] of [[169,120,31],[760,120,55],[480,300,38],[862,420,29]]){
+ for(let j=0;j<r/2;j++)plant(x+(rand()-.5)*r*1.35,y+(rand()-.5)*r*.68,5+rand()*7)
+ if(on&&weedMode)ring(x,y,r,'#ff898d')}
+}
+drawPlot()
+function growthView(crop){
+ document.querySelectorAll(' #growth button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===crop)))
+ document.querySelectorAll('.observation').forEach((el,k)=>el.hidden=k!==crop)
+ const palette=[[217,126,51],[246,215,102],[147,191,80],[49,131,68],[9,70,53]]
+ ;['#early','#late'].forEach((id,t)=>{
+ const g=$(id).getContext('2d'),img=g.createImageData(640,400)
+ for(let y=0;y<400;y++)for(let x=0;x<640;x++){
+ let d=x-.24*y,patch=crop?Math.exp(-(((d-354)/34)**2)):Math.exp(-(((x-219)/103)**2+((y-235)/70)**2))
+ let v=.64+.15*t-patch*(crop?.29+.09*t:.29-.25*t)+.024*Math.sin(x/48+y/27)+.013*Math.sin(y/13-x/22)+.014*Math.cos(d*.59)-.048*(Math.cos(d*.083)>.93)+.013*Math.sin(x*731+y*987)
+ let f=Math.max(0,Math.min(3.999,(v-.3)*4/.6)),k=Math.floor(f),p=4*(640*y+x)
+ for(let ch=0;ch<3;ch++)img.data[p+ch]=palette[k][ch]*(1-f+k)+palette[k+1][ch]*(f-k)
+ img.data[p+3]=255}
+ g.putImageData(img,0,0);g.beginPath()
+ if(crop)g.ellipse(402,200,53,186,-.236,0,Math.PI*2)
+ else g.ellipse(219,235,118,86,0,0,Math.PI*2)
+ g.lineWidth=6;g.strokeStyle='#14332677';g.stroke();g.lineWidth=3;g.strokeStyle='white';g.stroke()
+ })
+}
+growthView(0)
+function waterView(m){
+ document.querySelectorAll('#water button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===m)))
+ document.querySelectorAll('.hydro').forEach((el,k)=>el.hidden=k!==m)
+ const pal=[[41,57,132],[54,140,202],[112,213,190],[255,229,137],[241,133,68],[178,45,71]]
+ ;['#visibleMap','#heatMap'].forEach((id,t)=>{
+ let g=$(id).getContext('2d'),img=g.createImageData(640,400)
+ for(let y=0;y<400;y++)for(let x=0;x<640;x++){
+ let d=x-.24*y,z=m?Math.exp(-(((d-401)/51)**4)):Math.exp(-(((d-130)/110)**2+((y-267)/75)**2)),p=4*(640*y+x)
+ let v=Math.sin(x/41+y/21)*.12+Math.cos(d*.59)*.09+.06*Math.sin(578*x+839*y)+.19*(Math.cos(d*.083)>.93)
+ let f=Math.max(0,Math.min(4.99,(m?2+2.55*z:3-2.8*z)+v)),k=Math.floor(f)
+ let row=.87-v+.1*Math.cos(d*1.18),rgb=[(91+z*(m?25:-19))*row,(131-20*z)*row,(46+z*13)*row]
+ for(let j=0;j<3;j++)img.data[p+j]=t?pal[k][j]*(1-f+k)+pal[k+1][j]*(f-k):rgb[j]
+ img.data[p+3]=255}
+ g.putImageData(img,0,0);g.beginPath();g.ellipse(m?449:194,m?200:267,m?61:117,m?184:86,-.236,0,Math.PI*2);g.strokeStyle='white';g.lineWidth=3;g.stroke()
+ })
+}
+waterView(0)
+</script></html>
