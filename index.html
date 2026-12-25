@@ -33,7 +33,10 @@
 .scale i{height:10px;width:min(34vw,220px);background:linear-gradient(90deg,#d97e33,#f6d766,#93bf50,#318344,#094635);border-radius:8px}
 @media(max-width:650px){.pair{gap:6px}.pair figcaption{font-size:11px;padding:4px}.pair canvas{border-radius:8px}}
 #water{display:block;background:#103732;color:white}#water .tag{color:#cef777}#water p{color:#d2e0d9;max-width:76ch}#water .row{flex-wrap:wrap}#water i{background:linear-gradient(90deg,#293984,#368cca,#70d5be,#ffe589,#f18544,#b22d47)}
-</style>
+#preview .btn{float:none;font-size:16px}#preview p{font-size:16px}
+@media(max-width:1150px){nav{gap:14px}header{gap:12px}header .btn{padding:12px 14px}}
+@media(max-width:650px){section>div,form{min-width:0}section h2{font-size:clamp(30px,8.5vw,40px)}.btn{gap:10px;padding:15px 16px}section{overflow-wrap:anywhere}#demo .modes{gap:5px}}
+[hidden]{display:none!important}#confirmation{padding:16px;border:1px solid #cef777;border-radius:12px}#preview .note{font-size:14px}</style>
 <main><header><a class="logo" href="#"><svg width="37" height="35" viewBox="0 0 40 36" fill="#cef777"><path d="M0 33 17 2h7L8 33zm13 0 13-24 4 8-9 16zm13 0 7-12 7 12z"/></svg>Aerolytix</a>
 <nav onclick="this.classList.remove('open')"><a href="#services">Diensten|Services</a><a href="#maps">Voorbeeld|Field example</a><a href="#about">Over ons|About us</a><a href="#contact">Contact</a></nav>
 <div class="row"><button id="lang">NL / EN</button><a class="btn" href="#contact">Offerte aanvragen|Get a quote</a><button id="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></div></header>
@@ -72,18 +75,58 @@
 <div class="hydro" hidden><h3>Een warme strook na beregening|A warm strip after irrigation</h3><p>De oranje strook rechts valt op in het warmtebeeld. Vergelijk het bodemvocht binnen en buiten de strook en controleer de overlap van de sproeiers.|The orange strip on the right stands out in the thermal image. Compare soil moisture inside and outside the strip and check sprinkler overlap.</p></div></div>
 <p class="note">Gesimuleerde oppervlaktetemperatuur. Ook schaduw en gewasbedekking beïnvloeden het beeld. Bevestig de oorzaak in het veld.|Simulated surface temperatures. Shade and canopy cover also affect the image. Verify the cause in the field.</p>
 <a class="link" href="#contact">Bespreek een thermische scan ↗|Discuss a thermal scan ↗</a></section><section id="about"><div><div class="tag">Over Aerolytix|About Aerolytix</div><h2>Ons team in Nederland|Our team in the Netherlands</h2></div><div><p>Wij zijn Aerolytix, een team uit Nederland. Met dronebeelden helpen we akkerbouwers om verschillen in opkomst en gewasgroei op hun percelen te herkennen.|We’re Aerolytix, a team based in the Netherlands. We use drone imagery to help growers spot differences in crop emergence and growth across their fields.</p><p>Wat valt u op in het veld? Samen bepalen we wat we willen onderzoeken en wanneer we het beste kunnen vliegen. Na de vlucht bespreken we de perceelkaart en het rapport met u en kiezen we de plekken die u het beste als eerste kunt controleren.|What have you noticed in your field? Together, we decide what to investigate and when to fly. After the flight, we review the field map and report with you and identify where to check first.</p><p>U kunt beginnen met één perceel. U krijgt vooraf een offerte op basis van de locatie, de oppervlakte en de gewenste analyse. Een abonnement is niet nodig.|You can start with one field. We quote in advance based on location, area and the analysis you need. No subscription is required.</p></div></section>
-<section id="contact"><div><div class="tag">Contact</div><h2>Vertel ons over uw perceel.|Tell us about your field.</h2><p>Demo · Uw gegevens worden niet verzonden.|Demo · Your details will not be sent.</p></div>
-<form><label>Naam|Name<input required></label><label>E-mail<input type=email required></label><label>Plaats of postcode|Town or postcode<input required></label><label>Gewas en oppervlakte (ha)|Crop and area (ha)<input required></label><label>Wat wilt u onderzoeken?|What would you like to check?<textarea></textarea></label><button class="btn">Bekijk aanvraag|Preview request</button></form></section>
+<section id="contact"><div><div class="tag">Contact</div><h2>Vertel ons over uw perceel.|Tell us about your field.</h2><p>Vertel ons welk gewas u teelt en wat u op het perceel ziet. We gebruiken uw gegevens om uw aanvraag te beantwoorden.|Tell us what you grow and what you see in the field. We use your details to respond to your enquiry.</p>
+<a href="tel:+31657628202">+31 6 57628202</a> · <a href="mailto:info@aerolytix.nl">info@aerolytix.nl</a></div>
+<form id="inquiry" method="post" action="https://formsubmit.co/info@aerolytix.nl">
+<input type="hidden" name="_url" value="https://aerolytix.nl/">
+<input type="hidden" name="_subject" value="Aerolytix | Perceelscan / Field enquiry">
+<input type="hidden" name="_next" value="https://aerolytix.nl/?request=sent#contact">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<p id="confirmation" role="status" hidden>Bedankt voor uw aanvraag. We nemen contact met u op via e-mail.|Thank you for your enquiry. We’ll get in touch by email.</p>
+<label>Naam|Name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>E-mail<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+<label>Plaats of postcode|Town or postcode<input name="location" maxlength="100" required></label>
+<label>Gewas en oppervlakte (ha)|Crop and area (ha)<input name="crop" maxlength="120" required></label>
+<label>Wat wilt u onderzoeken?|What would you like to check?<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+<button type="submit" class="btn">Bekijk aanvraag|Review request</button></form></section>
 <footer><strong>Aerolytix</strong><a href="mailto:info@aerolytix.nl">info@aerolytix.nl</a><a href="tel:+31657628202">+31 6 57628202</a><a href="#">↑</a></footer>
 <dialog id="report"><button onclick="report.close()" aria-label="Close">×</button><div class="tag">Aerolytix / Demo</div><h3>Veldrapport · Aardappelen|Field report · Potatoes</h3><p>01　In het noordoosten valt een zone met lagere NDVI samen met gaten in de rijen.|01　In the northeast, a lower NDVI zone overlaps with gaps in the rows.</p><p>02　Vergelijk het aantal planten op tien meter rij in deze zone met een gelijk stuk in het groene midden van het perceel.|02　Count plants along ten metres of row here and compare with the same length in the green centre of the field.</p><p>03　Controleer ook de bodemvochtigheid. De kaart alleen verklaart de oorzaak niet.|03　Check soil moisture too. The map alone cannot establish the cause.</p><button class="link" onclick="window.print()">Afdrukken / PDF|Print / PDF</button></dialog>
-<dialog id="preview"><button onclick="preview.close()">×</button><h3>Demo</h3><p id="summary"></p><p>Niet verzonden|Not sent</p></dialog>
+<dialog id="preview"><button type="button" aria-label="Close" onclick="preview.close()">×</button><h3>Uw aanvraag|Your enquiry</h3><p id="summary"></p>
+<p class="note">FormSubmit verwerkt uw aanvraag en bewaart de gegevens 30 dagen. Na het verzenden kan een beveiligingscontrole volgen.|FormSubmit processes your enquiry and stores the details for 30 days. You may be asked to complete a security check.</p>
+<button class="btn" type="button" id="sendRequest">Aanvraag versturen|Send enquiry</button>
+<button type="button" class="link" style="float:none;font-size:15px;margin-left:10px" onclick="preview.close()">Wijzigen|Edit</button>
+</dialog>
 <script>
 const $=q=>document.querySelector(q),walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),words=[];
 while(walker.nextNode()){let t=walker.currentNode;if(t.parentNode.tagName!='SCRIPT'&&t.data.includes('|'))words.push([t,t.data.split('|')])}
 let en=0,hero=$('h1').innerHTML,mapTitle=$('#maps h2').innerHTML;
 function translate(){words.forEach(([t,a])=>t.data=a[en]);document.documentElement.lang=en?'en':'nl';$('h1').innerHTML=en?'Where does your crop<br><em>need attention?</em>':hero;$('#maps h2').innerHTML=en?'One field,<br>two views.':mapTitle;lang.textContent=en?'EN / NL':'NL / EN'}
 lang.onclick=()=>{en=1-en;translate()};translate()
-$('form').onsubmit=e=>{e.preventDefault();summary.textContent=Array.from(e.target.querySelectorAll('input,textarea')).map(i=>i.parentNode.firstChild.data+' — '+i.value).join('\n');preview.showModal()}
+const inquiryForm=document.querySelector('#inquiry'), review=document.querySelector('#preview')
+inquiryForm.onsubmit=e=>{
+ e.preventDefault()
+ const fields=Array.from(inquiryForm.querySelectorAll('label input,textarea'))
+ for(const el of fields){
+  el.value=el.value.trim()
+  if(!el.reportValidity())return
+ }
+ const body=fields.map(i=>i.parentNode.firstChild.data+' — '+i.value).join('\n')
+ document.querySelector('#summary').textContent=body
+
+ review.showModal()
+}
+const sendRequest=document.querySelector('#sendRequest')
+sendRequest.onclick=()=>{
+ if(!inquiryForm.reportValidity()){ review.close();return }
+ sendRequest.disabled=true
+ HTMLFormElement.prototype.submit.call(inquiryForm)
+ setTimeout(()=>sendRequest.disabled=false,5000)
+}
+window.addEventListener('pageshow',()=>sendRequest.disabled=false)
+if(new URLSearchParams(location.search).get('request')==='sent'){
+ document.querySelector('#confirmation').hidden=false
+ history.replaceState(null,'',location.pathname+'#contact')
+}
 for(let c of [rgb,nd]){
 let w=c.width=960,h=c.height=600,ctx=c.getContext('2d'),im=ctx.createImageData(w,h)
 for(let j=0;j<h;j++)for(let i=0;i<w;i++){
