@@ -1,107 +1,312 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/favicon.svg"><meta name="description" content="Droneanalyse voor de Nederlandse akkerbouw. Bekijk planttelling, onkruiddetectie, gewasgroei en drainage op uw perceel."><title>Aerolytix — Perceelscan</title>
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="favicon.svg"><meta name="description" content="Droneanalyse voor de akkerbouw. Bekijk perceelkaarten, planttellingen en planthoogte."><title>Aerolytix — Droneanalyse voor de akkerbouw</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#142e23;background:#f7f8f2;font:16px Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,textarea{font:inherit;border:0;background:none}header,nav,.row,.logo,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}header{height:92px;border-bottom:1px solid #ffffff4d}.logo{font-size:29px;font-weight:bold;letter-spacing:-1.6px;gap:10px}nav,button,a{font-size:15px;font-weight:600}nav{gap:34px}nav a:hover,footer a:hover{color:#cdfa72}main,section,footer{padding:0 6.5vw}main{background:linear-gradient(90deg,#071d16e8,transparent 83%),linear-gradient(0deg,#071e17a8,transparent 37%,#071e1755),url(assets/field.webp) center 46%/cover;color:white;display:flex;flex-direction:column;min-height:clamp(670px,83svh,940px)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:21px;padding:17px 24px;border-radius:40px;background:#cef777;color:#142c1f;font-weight:600}.btn:hover{background:#e2ffa3}.btn:after{content:'↗';font-size:19px;line-height:1}header .btn{padding:13px 20px}.tag,small{font: bold 12px monospace;text-transform:uppercase;letter-spacing:1.55px}.tag:before{content:'';display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}.tag{color:#46704a}main .tag{color:#cdf982}article{margin:auto 0;padding:72px 0}h1,h2,h3{font-weight:500;letter-spacing:-.058em;margin:24px 0;line-height:1.03}h1{font-size:clamp(62px,6.1vw,110px)}em{color:#cff78b;font-family:Georgia;font-weight:400}h2{font-size:clamp(40px,4vw,70px)}h3{font-size:30px}p{line-height:1.55;font-size:18px;color:#516258;max-width:49ch}article p{color:#f2f5ee;margin:0 0 32px;max-width:48ch}.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.link{border-bottom:1px solid;padding:7px 0}.bottom{padding:24px 0;color:#eee}.bottom span{display:flex;align-items:center;gap:10px}section{padding-block:90px;display:grid;grid-template-columns:4fr 6fr;gap:6vw;align-items:center}.map{position:relative;border-radius:18px;overflow:hidden;height:390px;background:#355533}.map canvas,.map input{position:absolute;width:100%;height:100%;margin:0;inset:0}.map input{opacity:0;cursor:ew-resize}.map:focus-within{outline:3px solid olive}.map small{position:absolute;top:18px;left:18px;background:#102c21de;padding:9px 13px;border-radius:6px;color:white}.map small+small{left:auto;right:18px}#bar{height:100%;width:2px;background:white;left:50%;position:absolute}#bar:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;line-height:44px;width:44px;text-align:center;border-radius:50%;font-size:24px}.note{font-size:13px}#services{display:block;background:#e8eee3}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}.cards div{border-top:1px solid #9cac98;padding-top:24px;margin-top:24px}#contact,footer{background:#112e24;color:white}#contact p, #contact .tag{color:#cfdfc9}form{display:grid;gap:16px}input,textarea{width:100%;padding:16px;background:#ffffff10;color:white;border:1px solid #ffffff55;border-radius:9px;margin-top:7px}footer{padding-block:32px;border-top:1px solid #ffffff33;flex-wrap:wrap}dialog{border:none;border-radius:18px;padding:34px;max-width:min(560px,92vw);color:#132e20}dialog::backdrop{background:#001b16aa}dialog button{float:right;font-size:26px}#summary{white-space:pre-wrap;overflow-wrap:anywhere}#menu{display:none}
-@media(max-width:960px){nav{display:none}#menu{display:block;font-size:23px}nav.open{display:grid;position:absolute;top:78px;background:#142e23;padding:30px;width:87%;z-index:3;border-radius:14px}header .btn{display:none}section,.cards{grid-template-columns:1fr}section{padding-block:55px}.row{gap:12px}.bottom small{font-size:10px;letter-spacing:.7px}h1{font-size:clamp(42px,8.7vw,72px)}main{background-position:66% center;min-height:710px}article{padding:120px 0 48px}article p{font-size:17px}.map{height:300px}.logo{font-size:25px}header{height:76px}.actions{gap:13px}.bottom small:last-child{display:none}}
-@media print{body>*:not(dialog){display:none!important}dialog{position:static}dialog button{display:none}}
+@font-face{font-family:DM;src:url(DMSans_400Regular.ttf)}@font-face{font-family:DM;src:url(DMSans_700Bold.ttf);font-weight:700}
+:root{--ink:#132f25;--leaf:#406f40;--lime:#cef777;--pad:max(6vw,(100vw - 1360px)/2);--ivory:#f7f8f2}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}body,h1,h2,h3,p,figure{margin:0}body{font:16px DM,Arial,sans-serif;background:var(--ivory);color:var(--ink)}button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #5b9848;outline-offset:3px}header,.logo,nav,.right,.cta,.tabs,.bottom,.pairhead,.stats,footer{display:flex;align-items:center}header,footer,.bottom,.pairhead{justify-content:space-between}header,footer{margin:0 var(--pad);height:88px}header{border-bottom:1px solid #d5ddd3;position:relative;z-index:4}.logo{font-size:29px;font-weight:700;letter-spacing:-1.6px;gap:8px}.logo svg{width:37px;fill:#245d40}.right{gap:26px}nav{gap:clamp(20px,3vw,58px)}nav,.right,.cta{font-size:15px;font-weight:700}nav a:hover{color:#59883e}.cta{gap:22px;border-radius:99px;background:var(--ink);color:white;padding:15px 23px;justify-content:center;width:fit-content}.cta:hover{background:#356046}header .cta{padding:12px 19px}#language{font-size:14px;display:flex;gap:9px;align-items:center}.burger{display:none}.eyebrow,.badge,.datum,.identifier{font:600 12px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:12px;color:#4b6e49}.eyebrow:before{content:'';height:2px;width:28px;background:currentColor}
+#top{position:relative;overflow:hidden}.hero{padding:clamp(42px,4vw,82px) var(--pad);display:grid;grid-template-columns:45fr 55fr;align-items:center;gap:1vw;min-height:min(75vh,840px)}
+h1{font-size:clamp(55px,6.35vw,103px);font-weight:400;line-height:1;letter-spacing:-.068em;margin:28px 0 24px}h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.062em;color:#487642;display:block;font-size:1.01em}.desc{font-size:clamp(17px,1.35vw,21px);line-height:1.5;color:#475f54;max-width:39ch}.hero .cta{margin-top:30px;background:var(--lime);color:var(--ink);padding:17px 25px}.hero .cta:hover{background:#b3ed4e}.identity{display:flex;gap:25px;align-items:center;margin-top:30px;flex-wrap:wrap;font-size:14px;color:#425c52}.identity b{display:block;color:var(--ink);font-size:20px;letter-spacing:-.8px}.identity div+div{padding-left:25px;border-left:1px solid #c7d0c3}
+#compare{position:relative;isolation:isolate;aspect-ratio:1.13;width:100%;background:radial-gradient(#bac7b5 0.8px,transparent 1px) 0 0/19px 19px;--at:50%;border:1px solid #dee5d8;border-radius:24px;background-color:#edf1e8;overflow:hidden}
+#compare canvas{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;padding:5.5% 7%;filter:drop-shadow(0 6px 6px #19391a22)}#mapA{clip-path:inset(0 calc(100% - var(--at)) 0 0)}#mapB{clip-path:inset(0 0 0 var(--at))}
+.split{position:absolute;background:white;width:2px;box-shadow:0 0 7px #122c265c;inset:0 auto 0 var(--at);pointer-events:none}.split b{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--ink);border:2px solid white;color:white;width:49px;height:49px;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 15px #21383055}.badge{position:absolute;top:19px;left:19px;border-radius:8px;padding:7px 12px;background:#fff}.badge.ndvi{left:auto;right:19px;background:var(--ink);color:white}#compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}#compare:focus-within{outline:3px solid #90ab82}.bottom{font-size:13px;margin:12px 2px 0;gap:10px;color:#536759}.bottom strong{text-align:right;font-size:13px}#maps{background:white;padding:clamp(56px,6vw,96px) var(--pad)}
+.pairhead{gap:16px;flex-wrap:wrap;margin:15px 0 32px}.pairhead h2,#end h2{font-size:clamp(36px,4vw,60px);font-weight:400;line-height:1.06;letter-spacing:-.055em}.tabs{gap:6px;flex-wrap:wrap}.tabs button{border:1px solid #cdd7cb;border-radius:99px;padding:10px 18px;font-size:15px;font-weight:700;transition:background .15s}.tabs button:hover{background:#e8efdf}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.explore{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,5vw,99px);align-items:center}.viz{position:relative;border:1px solid #d5dfd4;border-radius:18px;padding:18px;display:flex;justify-content:center;align-items:center;width:100%;height:clamp(380px,39vw,585px);cursor:zoom-in}.viz img{width:100%;height:100%;object-fit:contain}.enlarge{display:grid;place-items:center;position:absolute;bottom:15px;left:15px;width:40px;height:40px;background:var(--ink);color:white;border-radius:50%;font-size:23px}
+#layers{margin-bottom:26px}#layers button{font-size:14px;padding:9px 14px}#layers button[aria-pressed=true]{background:var(--lime);border-color:#bfe86d;color:var(--ink)}#layerTitle{font-size:clamp(29px,2.4vw,42px);line-height:1.14;letter-spacing:-.046em;font-weight:500;margin:13px 0}#insight,#takeaway{font-size:17px;line-height:1.55;color:#42574e}.stats{gap:32px;margin:24px 0;padding-top:21px;border-top:1px solid #d8e1d4}.stats b{font-size:26px;letter-spacing:-1px;display:block}.stats span{font-size:14px;color:#617364}#takeaway{background:#f1f5ea;padding:18px 22px;border-left:3px solid #639757;border-radius:0 10px 10px 0}.datum{color:#587455}
+#full{width:94vw;height:94dvh;border:none;border-radius:14px;padding:0;overflow:hidden}#full::backdrop{background:#0d281edd}#full img{width:100%;height:100%;object-fit:contain}#full button{position:absolute;right:12px;top:12px;color:white;background:var(--ink);border-radius:40px;width:45px;height:45px;font-size:28px}
+#end{padding:70px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:#def1c3}#end h2{max-width:19ch}footer{height:auto;min-height:110px;gap:24px;flex-wrap:wrap;padding:25px 0;font-size:14px}footer .logo{font-size:24px}footer .identifier{font-size:11px;color:#687b6b}
+@media(max-width:1060px){nav{gap:16px}nav a{font-size:14px}.identity{gap:13px}.identity div+div{padding-left:13px}.hero{min-height:0}#compare{aspect-ratio:1}.right{gap:16px}.explore{grid-template-columns:1.1fr 1fr}}
+@media(max-width:910px){.hero,.explore{grid-template-columns:1fr}.hero{gap:32px}#compare{aspect-ratio:1.28}.desc{max-width:54ch}.hero h1{font-size:clamp(48px,9vw,80px)}.hero h1 em{display:inline}.identity{display:none}header{height:74px}.burger{display:block;font-size:25px}nav{display:none}nav.open{display:grid;position:absolute;background:#fff;top:70px;width:100%;padding:24px;border-radius:14px;box-shadow:0 10px 30px #18291520}.viz{height:clamp(310px,77vw,550px)}.hero .cta{margin-top:21px}#layers{margin-bottom:17px}.stats{justify-content:space-between}.hero h1{margin:17px 0}.explore{gap:21px}}
+@media(max-width:590px){header .cta{display:none}.logo{font-size:25px}.logo svg{width:31px}.hero h1{font-size:clamp(44px,11vw,65px)}.hero h1 em{display:block}.hero{padding-top:32px}#compare{aspect-ratio:1.09}.badge{top:12px;left:11px;font-size:10px;padding:5px 8px}.badge.ndvi{right:11px}.bottom,.bottom strong{font-size:11px}.eyebrow{font-size:11px}.stats{gap:10px}.stats b{font-size:22px}.tabs button{font-size:13px;padding:10px 12px}#end{padding-block:52px}.pairhead{margin-bottom:20px}.viz{padding:6px}.split b{width:40px;height:40px}.right{gap:20px}footer{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#end{display:grid;grid-template-columns:1fr 1fr;gap:6vw}#end h2{margin:20px 0}#end .desc{font-size:17px;margin-bottom:22px;max-width:48ch}#walk{counter-reset:stage;padding:0;margin:0}#walk li{display:flex;gap:18px;padding:24px 0;border-top:1px solid #163b282e}#walk li:before{counter-increment:stage;content:counter(stage,decimal-leading-zero);font:600 14px monospace;color:#51743f;padding-top:5px}#walk b{font-size:20px;letter-spacing:-.6px}#walk p{line-height:1.55;color:#42574e;margin-top:8px}#walk li:last-child{border-bottom:1px solid #163b282e}@media(max-width:980px){#end{grid-template-columns:1fr}.right{gap:10px}nav{gap:12px}header .cta{font-size:13px}}@media(min-width:911px) and (max-width:1100px){header .cta{display:none}}@media(max-width:500px){#end .cta{padding:14px 16px;font-size:14px;gap:12px}}
+</style></head>
+<body><header><a class="logo" href="#top"><svg viewBox="0 0 40 36"><path d="M0 33 17 2h7L8 33zm13 0 13-24 4 8-9 16zm13 0 7-12 7 12z"/></svg>Aerolytix</a>
+<nav><a href="#end" data-en="Potatoes">Aardappelen</a><a href="#maps" data-en="Field maps">Perceelkaarten</a><a href="#count" data-en="Plant counting">Planttelling</a><a href="#height" data-en="Plant height">Planthoogte</a></nav>
+<div class="right"><button id="language" aria-label="Nederlands / English"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.5" ry="8"/><path d="M2 10H18"/></svg><span data-en="NL">EN</span></button><a class="cta" href="#contact" data-en="Discuss a field">Perceel bespreken</a><button aria-label="Menu" class="burger" aria-expanded="false">☰</button></div></header>
+<style>
+.hero{grid-template-columns:45fr 55fr;gap:3.2vw;padding-block:clamp(36px,3.8vw,64px);min-height:0}
+.hero figure{min-width:0}
+.field-photo{aspect-ratio:1.16;position:relative;overflow:hidden;border-radius:22px;background:#d3dec7}
+.field-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 27%;display:block}
+.field-photo img[hidden]{display:none}
+.field-photo:after{content:'';position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(transparent,#081d15aa);pointer-events:none}
+.photo-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.photo-caption strong{display:block;font-size:19px;letter-spacing:-.03em}
+.photo-caption small{font-size:14px;color:#526357;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.photo-nav{display:flex;gap:8px;align-items:center}
+.photo-nav button{border:1px solid #b8c5b7;width:43px;height:43px;display:grid;place-items:center;border-radius:50%}
+.photo-nav button:hover{background:#e5efdb;border-color:#94af88}
+.photo-index{position:absolute;bottom:22px;right:24px;color:white;font:600 13px monospace;letter-spacing:.1em;z-index:1}
+.hero .desc{max-width:38ch;text-wrap:pretty}
+.hero h1{font-size:clamp(54px,6.65vw,105px)}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:2vw;margin-top:31px}
+.hero-actions .cta{margin:0}
+.hero-count{font-size:15px;display:inline-flex;gap:11px;align-items:center;font-weight:700;border-bottom:1px solid #76907c;padding-bottom:3px}
 
-@media(min-width:961px){.cards{grid-template-columns:repeat(4,1fr);gap:2.6vw}}
-#demo{background:#16382b;color:white;scroll-margin-top:12px}
-#demo p{color:#d1dfd7}#demo .tag{color:#cef777}
-.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.modes button{padding:10px 15px;border:1px solid #799483;border-radius:28px;font-size:14px}
-.modes [aria-pressed=true]{background:#cef777;color:#16382b;border-color:#cef777}
-#plot{width:100%;display:block;border-radius:15px}
-#demo label{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
-#demo input{width:19px;height:19px;accent-color:#cef777;margin:0}
-.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:14px}
-.key span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border:2px solid #cdfc69;border-radius:50%}
-.key .gap:before{border-color:#ffb65c;border-radius:2px}
-.key .weed:before{border-color:#ff898d}
-#demo [hidden]{display:none}
-#demo strong{font-size:30px;font-weight:500;letter-spacing:-1px}
+#compare{aspect-ratio:auto;height:clamp(380px,39vw,585px);border-radius:18px}
+#compare[hidden],.viz[hidden],.bottom[hidden]{display:none}
+.compare-toggle{margin-top:22px;font-size:15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #87a081;padding-bottom:3px;color:#335f37;font-weight:700}
 
- #growth{display:block;background:#eef2e7}
- #growth .modes button{color:#14382a;border-color:#94a88f}
- #growth button[aria-pressed=true]{background:#173e30;color:white}
- #growth .row{flex-wrap:wrap}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
-.pair figure{margin:0;position:relative}
-.pair canvas{width:100%;border-radius:16px;display:block}
-.pair figcaption{position:absolute;left:4%;top:6%;background:#102e24e8;color:white;border-radius:6px;padding:8px 12px;font:14px monospace}
- #growth p{max-width:76ch}
-.scale{display:flex;align-items:center;gap:12px;font:14px monospace}
-.scale i{height:10px;width:min(34vw,220px);background:linear-gradient(90deg,#d97e33,#f6d766,#93bf50,#318344,#094635);border-radius:8px}
-@media(max-width:650px){.pair{gap:6px}.pair figcaption{font-size:11px;padding:4px}.pair canvas{border-radius:8px}}
-#water{display:block;background:#103732;color:white}#water .tag{color:#cef777}#water p{color:#d2e0d9;max-width:76ch}#water .row{flex-wrap:wrap}#water i{background:linear-gradient(90deg,#293984,#368cca,#70d5be,#ffe589,#f18544,#b22d47)}
-#preview .btn{float:none;font-size:16px}#preview p{font-size:16px}
-@media(max-width:1150px){nav{gap:14px}header{gap:12px}header .btn{padding:12px 14px}}
-@media(max-width:650px){section>div,form{min-width:0}section h2{font-size:clamp(30px,8.5vw,40px)}.btn{gap:10px;padding:15px 16px}section{overflow-wrap:anywhere}#demo .modes{gap:5px}}
-[hidden]{display:none!important}#confirmation{padding:16px;border:1px solid #cef777;border-radius:12px}#preview .note{font-size:14px}</style>
-<main><header><a class="logo" href="#"><svg width="37" height="35" viewBox="0 0 40 36" fill="#cef777"><path d="M0 33 17 2h7L8 33zm13 0 13-24 4 8-9 16zm13 0 7-12 7 12z"/></svg>Aerolytix</a>
-<nav onclick="this.classList.remove('open')"><a href="#services">Diensten|Services</a><a href="#maps">Voorbeeld|Field example</a><a href="#about">Over ons|About us</a><a href="#contact">Contact</a></nav>
-<div class="row"><button id="lang">NL / EN</button><a class="btn" href="#contact">Offerte aanvragen|Get a quote</a><button id="menu" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></div></header>
-<article><div class="tag">Droneanalyse voor de akkerbouw|Drone analytics for growers</div>
-<h1>Waar heeft uw gewas<br><em>extra aandacht nodig?</em></h1>
-<p>Met dronebeelden brengen we verschillen in opkomst en groei in kaart. Zo ziet u waar u het beste als eerste kunt gaan kijken.|We map differences in crop emergence and growth with drone imagery, so you know where to inspect your field first.</p>
-<div class="actions"><a class="btn" href="#contact">Vraag een perceelscan aan|Request a field scan</a><button class="link" onclick="report.showModal()">Bekijk voorbeeldrapport ↗|View sample report ↗</button></div></article>
-<div class="row bottom"><small>↓　 Ontdek de analyse|↓　 Explore the analysis</small><small>⌖　 Nederland　 /　 RGB + NDVI + Thermal|⌖　 Netherlands　 /　 RGB + NDVI + Thermal</small></div></main>
-<section id="maps"><div><div class="tag">Interactief voorbeeld|Interactive example</div><h2>Eén perceel,<br>twee beelden.</h2><p>Verschuif de lijn. De oranje plekken rechts geven een lagere vegetatie-index aan. Kijk links of u ook open plekken tussen de planten ziet.|Drag the divider. Orange areas on the right indicate a lower vegetation index. Check the left image for gaps between plants.</p><button class="link" onclick="report.showModal()">Lees de veldanalyse ↗|Read the field analysis ↗</button></div>
-<div><div class="map"><canvas id="rgb"></canvas><canvas id="nd"></canvas><small>RGB</small><small>NDVI</small><div id="bar"></div><input id="slide" aria-label="RGB / NDVI" type="range" value="50"></div><p class="note">Simulatie van een aardappelperceel · Geen meetgegevens|Simulated potato field · Illustrative data only</p></div></section>
-<section id="services"><div class="tag">Diensten|Services</div><h2>Wat wilt u onderzoeken?|What would you like to check?</h2>
-<div class="cards"><div><small>01 / RGB</small><h3>Planttelling|Plant Counting</h3><p>Tel opgekomen planten, bekijk de dichtheid per hectare en vind gaten in de rijen.|Count emerged plants, estimate density per hectare and locate gaps in rows.</p><a class="link" href="#demo" onclick="mode(false)">Bekijk telling ↓|See counts ↓</a></div>
-<div><small>02 / RGB</small><h3>Onkruiddetectie|Weed Detection</h3><p>Bekijk waar mogelijk onkruid tussen de rijen groeit en bepaal waar u eerst wilt controleren.|Locate suspected weeds between crop rows and prioritise field checks.</p><a class="link" href="#demo" onclick="mode(true)">Bekijk onkruidkaart ↓|See weed map ↓</a></div><div><small>03 / NDVI + NDRE</small><h3>Gewasgroei|Crop growth</h3><p>Vergelijk zones binnen uw perceel en volg de ontwikkeling met een tweede vlucht.|Compare areas of your field and track changes with a second flight.</p><a class="link" href="#growth">Vergelijk vluchten ↓|Compare flights ↓</a></div><div><small>04 / THERMAL</small><h3>Water en drainage|Water and drainage</h3><p>Gebruik temperatuurverschillen om gericht te controleren op droogte of wateroverlast.|Use temperature differences to target field checks for dry or waterlogged soil.</p><a class="link" href="#water">Bekijk waterkaarten ↓|Explore water maps ↓</a></div></div></section>
-<section id="demo"><div><div class="tag">Demo · 18 m²</div>
-<div class="count"><h2>Planttelling|Plant Counting</h2><strong>90 / 96</strong><p>90 planten op 96 geplande plekken. Dat is 93,75% opkomst en een lokale dichtheid van 50.000 planten per hectare.|90 plants at 96 planned positions. That gives 93.75% emergence and a local density of 50,000 plants per hectare.</p><p>De oranje vakken markeren zes lege plekken. Controleer of er nog planten opkomen.|Orange squares mark six gaps. Check those spots for late emergence.</p></div>
-<div class="weeds" hidden><h2>Onkruiddetectie|Weed Detection</h2><strong>4 controlezones|4 inspection zones</strong><p>De roze cirkels markeren mogelijke onkruidhaarden tussen de rijen. Begin rechtsboven bij de grootste groep.|Pink circles mark suspected weed patches between rows. Start with the largest cluster in the upper right.</p><p>Controleer ter plaatse om welke planten het gaat voordat u een behandeling overweegt.|Confirm the species in the field before considering treatment.</p></div>
-<a class="link" href="#contact">Bespreek uw perceel ↗|Discuss your field ↗</a></div>
-<div><div class="modes"><button aria-pressed="true" onclick="mode(false)">Planttelling|Plant Counting</button><button aria-pressed="false" onclick="mode(true)">Onkruiddetectie|Weed Detection</button></div>
-<canvas id="plot" width="960" height="480" aria-label="Demo · 18 m²"></canvas>
-<div class="key"><label><input id="marks" type="checkbox" checked onchange="drawPlot()"><b>Markeringen|Markers</b></label><span class="count">Plant|Crop</span><span class="count gap">Lege plek|Gap</span><span class="weeds weed" hidden>Mogelijk onkruid|Suspected weeds</span></div>
-<p class="note">Gesimuleerd perceel · Geen echte telling of detectie|Simulated field · Illustrative counts and detections only</p></div></section>
-<section id="growth">
-<div class="tag">03 / Gewasgroei · Simulatie|03 / Crop growth · Simulation</div>
-<h2>Wat verandert er in 14 dagen?|What changes in 14 days?</h2>
-<div class="row"><div class="modes"><button aria-pressed="true" onclick="growthView(0)">Winterveldbonen|Winter beans</button><button aria-pressed="false" onclick="growthView(1)">Wintertarwe|Winter wheat</button></div><div class="scale">NDVI 0.30<i></i>0.90</div></div>
-<div class="pair"><figure><canvas width="640" height="400" id="early" aria-label="NDVI 05/06"></canvas><figcaption>05 / 06</figcaption></figure><figure><canvas width="640" height="400" id="late" aria-label="NDVI 19/06"></canvas><figcaption>19 / 06</figcaption></figure></div>
-<div aria-live="polite">
-<div class="observation"><h3>De achterstand wordt kleiner|The gap narrows</h3><p>Op 5 juni is de NDVI in de gemarkeerde zone lager dan in de rest van het perceel. Twee weken later is het verschil bijna verdwenen. Controleer in het veld of de bonen de bodem nu beter bedekken of dat er ook onkruid groeit.|On 5 June, NDVI in the marked zone is lower than in the surrounding field. Two weeks later the gap has nearly closed. Check whether the beans now cover more ground or weeds are contributing to the signal.</p></div>
-<div class="observation" hidden><h3>Een strook blijft achter|One strip still lags behind</h3><p>De NDVI stijgt in het grootste deel van het tarweperceel. In de gemarkeerde strook blijft de waarde lager. Vergelijk daar de standdichtheid en het bodemvocht met die van de naastgelegen rijen.|NDVI rises across most of the wheat field. The marked strip still has lower values. Compare plant density and soil moisture there with the neighbouring rows.</p></div></div>
-<p class="note">Beide kaarten gebruiken dezelfde schaal. De data en waarden zijn fictief. NDVI meet geen opbrengst.|Both maps use the same scale. Dates and values are illustrative. NDVI does not measure yield.</p>
-<a class="link" href="#contact">Bespreek een vervolgvlucht ↗|Discuss a follow-up flight ↗</a></section>
-<section id="water"><div class="tag">04 / Water en drainage · Simulatie|04 / Water and drainage · Simulation</div><h2>Waar wijkt de temperatuur af?|Where does temperature differ?</h2>
-<div class="row"><div class="modes"><button aria-pressed="true" onclick="waterView(0)">Na regen|After rain</button><button aria-pressed="false" onclick="waterView(1)">Beregening|Irrigation</button></div><div class="scale">16°C<i></i>32°C</div></div>
-<div class="pair"><figure><canvas width="640" height="400" id="visibleMap" aria-label="RGB"></canvas><figcaption>RGB</figcaption></figure><figure><canvas width="640" height="400" id="heatMap" aria-label="Thermal"></canvas><figcaption>Thermal</figcaption></figure></div>
-<div aria-live="polite"><div class="hydro"><h3>Een koelere plek na regen|A cooler patch after rain</h3><p>De blauwe zone links onderin is koeler dan de omgeving. Controleer of hier water blijft staan na regen en of de afvoer vrij is. Vergelijk met een hoger deel van het perceel.|The blue zone at lower left is cooler than its surroundings. Check for standing water after rain and inspect drainage outlets. Compare with higher ground in the same field.</p></div>
-<div class="hydro" hidden><h3>Een warme strook na beregening|A warm strip after irrigation</h3><p>De oranje strook rechts valt op in het warmtebeeld. Vergelijk het bodemvocht binnen en buiten de strook en controleer de overlap van de sproeiers.|The orange strip on the right stands out in the thermal image. Compare soil moisture inside and outside the strip and check sprinkler overlap.</p></div></div>
-<p class="note">Gesimuleerde oppervlaktetemperatuur. Ook schaduw en gewasbedekking beïnvloeden het beeld. Bevestig de oorzaak in het veld.|Simulated surface temperatures. Shade and canopy cover also affect the image. Verify the cause in the field.</p>
-<a class="link" href="#contact">Bespreek een thermische scan ↗|Discuss a thermal scan ↗</a></section><section id="about"><div><div class="tag">Over Aerolytix|About Aerolytix</div><h2>Ons team in Nederland|Our team in the Netherlands</h2></div><div><p>Wij zijn Aerolytix, een team uit Nederland. Met dronebeelden helpen we akkerbouwers om verschillen in opkomst en gewasgroei op hun percelen te herkennen.|We’re Aerolytix, a team based in the Netherlands. We use drone imagery to help growers spot differences in crop emergence and growth across their fields.</p><p>Wat valt u op in het veld? Samen bepalen we wat we willen onderzoeken en wanneer we het beste kunnen vliegen. Na de vlucht bespreken we de perceelkaart en het rapport met u en kiezen we de plekken die u het beste als eerste kunt controleren.|What have you noticed in your field? Together, we decide what to investigate and when to fly. After the flight, we review the field map and report with you and identify where to check first.</p><p>U kunt beginnen met één perceel. U krijgt vooraf een offerte op basis van de locatie, de oppervlakte en de gewenste analyse. Een abonnement is niet nodig.|You can start with one field. We quote in advance based on location, area and the analysis you need. No subscription is required.</p></div></section>
-<section id="contact"><div><div class="tag">Contact</div><h2>Vertel ons over uw perceel.|Tell us about your field.</h2><p>Vertel ons welk gewas u teelt en wat u op het perceel ziet. We gebruiken uw gegevens om uw aanvraag te beantwoorden.|Tell us what you grow and what you see in the field. We use your details to respond to your enquiry.</p>
+#maps .bottom{gap:6px;flex-wrap:wrap}
+@media(min-width:911px) and (max-width:1200px){.hero-actions{gap:14px}.hero-actions .cta{padding:14px 18px;font-size:14px;gap:12px}.hero-count{font-size:14px}.hero h1{font-size:6.48vw}.field-photo{aspect-ratio:1.03}}
+@media(max-width:910px){.hero{grid-template-columns:1fr;gap:31px}.hero h1{font-size:clamp(48px,8.5vw,77px)}.hero .desc{max-width:57ch}.field-photo{aspect-ratio:1.62}.field-photo img{object-position:50% 28%}.hero-actions{gap:25px;margin-top:21px}#compare{height:clamp(310px,77vw,550px)}}
+@media(max-width:590px){.hero{padding-block:31px}.hero h1{font-size:clamp(50px,13vw,73px);margin:18px 0}.hero .desc{font-size:16px}.field-photo{aspect-ratio:1.22;border-radius:16px}.photo-index{right:17px;bottom:15px;font-size:11px}.photo-caption strong{font-size:17px}.photo-caption small{font-size:13px}.photo-nav button{width:38px;height:38px}.photo-caption{margin-top:11px}.hero-actions{gap:16px}.hero-actions .cta{padding:14px 18px;font-size:14px;gap:12px}.hero-count{font-size:14px}}
+@media(max-width:380px){.hero-actions{gap:12px}.hero-actions .cta{padding:13px 15px}.hero-count{font-size:13px;gap:6px}.photo-nav{gap:4px}.photo-nav button{width:34px;height:34px}}
+</style>
+<style>
+.hero{position:relative;isolation:isolate;background:#102e24;color:white;min-height:clamp(565px,76vh,820px);padding-block:6vw}
+.hero>div{position:relative;z-index:1}
+.hero .desc,.photo-caption small{color:#f3f6eb}
+.hero h1 em,.hero .eyebrow{color:var(--lime)}
+.hero-count{border-color:currentColor}
+.field-photo{position:absolute;inset:0 0 0 auto;width:76%;height:100%;aspect-ratio:auto;border-radius:0;z-index:-1}
+.field-photo img{object-position:center 25%}
+.field-photo:after{inset:0;height:auto;background:linear-gradient(90deg,#102e24 0%,rgba(16,46,36,.88) 17%,transparent 60%),linear-gradient(0deg,#071d18db,transparent 36%)}
+.photo-index{display:none}
+#field-gallery{align-self:end}
+.photo-caption{position:absolute;bottom:40px;right:var(--pad);gap:32px;text-shadow:0 1px 5px #000}
+.photo-nav button{background:#102e2480;border-color:white;color:white}
+.photo-nav button:hover{background:var(--ink)}
+#contact{padding:76px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+#contact h2{font-size:clamp(36px,4vw,60px);font-weight:400;line-height:1.06;letter-spacing:-.05em;margin:20px 0}
+#contact p,#preview p{line-height:1.55;margin-bottom:22px}
+#contact a{text-decoration:underline;text-underline-offset:4px}
+#inquiry{display:grid;gap:16px;min-width:0}
+#inquiry input,#inquiry textarea{display:block;width:100%;margin-top:5px;border:1px solid #adbeaf;border-radius:9px;padding:12px;font:inherit;color:inherit}
+#inquiry input[hidden]{display:none}
+#preview{width:min(92vw,540px);padding:30px;border:0;border-radius:18px;color:var(--ink)}
+#preview::backdrop{background:#102e24aa}
+#preview button:first-child{float:right;font-size:26px}
+#preview .cta{display:inline-flex}
+#summary{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px}
+@media(max-width:910px){
+.hero{padding-block:40px 24px;min-height:0;gap:0}
+#field-gallery{height:65vw;display:flex;align-items:end}
+.field-photo{inset:auto 0 0;width:100%;height:80vw}
+.field-photo:after{background:linear-gradient(#102e24,transparent 36%,transparent 55%,#071d18ed)}
+.field-photo img{object-position:center 19%}
+.photo-caption{position:relative;inset:auto;width:100%;gap:6px}
+#contact{grid-template-columns:1fr;padding-block:48px}
+}
+</style><main id="top"><div class="hero"><div>
+<div class="eyebrow" data-en="Drone surveys for arable farms">Droneanalyse voor de akkerbouw</div>
+<h1><span data-en="From field">Van perceel</span> <em data-en="to plant.">tot plant.</em></h1>
+<p class="desc" data-en="How many plants have emerged? Where is growth lagging? We use drone imagery to map plant density, height and crop growth so you can see where to check first.">Hoeveel planten zijn opgekomen? Waar blijft de groei achter? Met dronebeelden brengen we plantdichtheid, planthoogte en groei in kaart. Zo ziet u waar u het beste kunt gaan kijken.</p>
+<div class="hero-actions"><a class="cta" href="#maps" data-en="Explore the maps">Bekijk de kaarten</a><a href="#height" class="hero-count" data-en="Plant counting">Planttelling</a></div>
+</div>
+<figure id="field-gallery">
+<div class="field-photo">
+  <img src="field-barley.jpg" alt="Gerst / Barley" width="822" height="1082" fetchpriority="high">
+  <img src="field-lupin.jpg" alt="Lupine / Lupin" width="1591" height="2048" hidden loading="lazy">
+  <span class="photo-index" aria-hidden="true">01 / 02</span>
+</div>
+<figcaption class="photo-caption">
+  <div aria-live="polite">
+    <div class="photo-details"><strong data-en="Barley">Gerst</strong><small data-en="242,015 plants on 1.08 ha">242.015 planten op 1,08 ha</small></div>
+    <div class="photo-details" hidden><strong data-en="Lupin">Lupine</strong><small data-en="120,263 plants on 1.00 ha">120.263 planten op 1,00 ha</small></div>
+  </div>
+  <div class="photo-nav">
+    <button type="button" aria-label="Vorige foto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" aria-label="Volgende foto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</figcaption></figure></div>
+<section id="maps"><div class="eyebrow" data-en="Field maps">Perceelkaarten</div>
+<div class="pairhead"><h2 data-en="Where would you start your field walk?">Waar begint u met uw veldcontrole?</h2></div>
+<div class="explore"><figure>
+<button class="viz" aria-label="Zoom"><img id="layer" src="g-013.png" alt="NDVI"><span class="enlarge">⤢</span></button>
+<div id="compare" hidden><canvas id="mapA" width="993" height="1082"></canvas><canvas id="mapB" width="993" height="1082"></canvas><div class="split"><b><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5-5 5 5 5m8-10 5 5-5 5"/></svg></b></div><span class="badge">RGB</span><span class="badge ndvi">NDVI</span><input type="range" min="0" max="100" value="50" aria-label="RGB / NDVI"></div>
+
+<figcaption class="bottom" hidden><span data-en="Approximate alignment">Kaarten bij benadering uitgelijnd</span><strong data-en="Drag to compare">Schuif om te vergelijken</strong></figcaption>
+</figure>
+<div><div class="tabs" id="layers"><button>RGB</button><button>NDVI</button><button data-en="Thermal">Thermisch</button></div>
+<div aria-live="polite"><div id="page" class="datum"></div><h3 id="layerTitle"></h3><p id="insight"></p><div class="stats"><div><b id="area"></b><span data-en="Field size">Oppervlakte</span></div><div><b id="number"></b><span id="unit"></span></div></div><p id="takeaway"></p></div>
+<button class="compare-toggle" type="button" aria-pressed="false" aria-controls="compare"><span id="compare-label"></span></button>
+</div></div></section>
+<style>
+#count{display:block;color:#142e23;background:#f7f8f2;padding:clamp(54px,6.6vw,102px) max(6vw,(100vw - 1360px)/2);line-height:1.4;scroll-margin-top:70px}
+#count *{box-sizing:border-box}
+#count [hidden]{display:none!important}
+#count .pc-top{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin:0 0 34px}
+#count .pc-kicker{display:flex;align-items:center;gap:12px;color:#49694f;font:600 12px/1.6 monospace;letter-spacing:1.35px;text-transform:uppercase}
+#count .pc-kicker:before{content:'';width:27px;height:2px;background:#568255}
+#count h2{color:inherit;margin:12px 0 0;font-size:clamp(36px,4.2vw,56px);font-weight:500;line-height:1.04;letter-spacing:-.052em}
+#count button{font-family:inherit;font-weight:600;cursor:pointer;line-height:1;color:inherit;min-height:44px;background:transparent;box-shadow:none;border:0;letter-spacing:0;border-radius:32px;display:inline-flex;align-items:center;justify-content:center}
+#count button:focus-visible{outline:3px solid #6f9c48;outline-offset:3px}
+#count .pc-choices{border:1px solid #c8d3c4;display:inline-flex;padding:4px;border-radius:44px;gap:2px}
+#count .pc-choices button{font-size:15px;min-width:106px;padding:12px 23px}
+#count button:hover{background:#e4ecdb}
+#count button[aria-pressed=true]{color:#fff;background:#142e23}
+#count .pc-grid{display:grid;grid-template-columns:1.46fr 1fr;gap:clamp(30px,5.2vw,80px);align-items:center}
+#count figure{margin:0;min-width:0}
+#count .pc-image{background:#293024;overflow:hidden;position:relative;aspect-ratio:1.62;border-radius:16px;cursor:zoom-in;isolation:isolate}
+#count .pc-image img{display:block;border-radius:0;max-width:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform-origin:center;user-select:none;transition:transform .28s ease}
+#count .pc-image.pc-large{cursor:zoom-out}
+#count .pc-large img{transform:scale(1.7)}
+#count .pc-image .pc-zoom{position:absolute;bottom:15px;right:15px;gap:8px;color:#fff;background:#11251ee8;font-size:14px;padding:0 15px;border:1px solid #fff4}
+#count .pc-image .pc-zoom:hover{background:#193c2d}
+#count .pc-zoom svg{height:17px;width:17px}
+#count .pc-large .pc-plus{display:none}
+#count figcaption{padding:14px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#526357}
+#count .pc-data{min-width:0;padding:0}
+#count .pc-num{font-size:clamp(54px,5.8vw,82px);font-weight:500;line-height:1.1;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#count .pc-source{font-weight:500;display:block;font-size:17px;margin:3px 0 22px}
+#count .pc-measures{display:flex;padding:17px 0;margin:0;border-block:1px solid #cbd6c7;gap:0}
+#count .pc-measures div{flex:1}
+#count .pc-measures div+div{padding-left:22px;border-left:1px solid #cbd6c7}
+#count .pc-measures dt{font-size:13px;color:#516859}
+#count .pc-measures dd{font-size:clamp(20px,1.9vw,28px);margin:2px 0 0;letter-spacing:-.03em;line-height:1.2}
+#count .pc-data p{font-size:16px;line-height:1.55;color:#42594a;margin:22px 0 0;max-width:48ch}
+#count .pc-dot{height:12px;width:12px;display:inline-block;background:#d65431;border-radius:50%;margin-right:7px}
+@media(min-width:861px) and (max-width:1080px){#count .pc-grid{grid-template-columns:1.2fr 1fr}#count .pc-image{aspect-ratio:1.22}}
+@media(max-width:860px){#count .pc-grid{grid-template-columns:1fr;gap:24px}#count .pc-top{margin-bottom:20px}#count .pc-choices button{min-width:96px}#count .pc-measures div+div{padding-left:14px}#count .pc-image{aspect-ratio:1.38}#count .pc-image .pc-zoom{right:10px;bottom:10px}#count .pc-num{font-size:50px}#count figcaption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#count .pc-image img{transition:none}}
+</style>
+<section id="count" aria-labelledby="pc-title">
+  <div class="pc-top">
+    <div><div class="pc-kicker"><span data-en="Plant counting">Planttelling</span></div>
+    <h2 id="pc-title"><span data-en="How many plants emerged?">Hoeveel planten zijn opgekomen?</span></h2></div>
+    <div class="pc-choices" role="group" aria-labelledby="pc-title">
+      <button type="button" aria-pressed="true" data-crop="pumpkin"><span data-en="Pumpkin">Pompoen</span></button>
+      <button type="button" aria-pressed="false" data-crop="lupine"><span data-en="Lupin">Lupine</span></button>
+    </div>
+  </div>
+  <div class="pc-grid">
+    <figure>
+      <div class="pc-image">
+        <img src="pumpkin.jpg" alt="Pompoenplanten / Pumpkin plants" data-show="pumpkin" loading="lazy">
+        <img src="lupine.jpg" alt="Lupine / Lupin" data-show="lupine" loading="lazy" hidden>
+        <button type="button" class="pc-zoom" aria-expanded="false">
+          <svg width="18" height="18" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M13 13l5 5M5 8h6"/><path class="pc-plus" d="M8 5v6"/></svg>
+          <span data-en="Zoom in">Inzoomen</span><span hidden data-en="Zoom out">Uitzoomen</span>
+        </button>
+      </div>
+      <figcaption><span data-en="Detail of the original survey image">Detail uit de originele opname</span></figcaption>
+    </figure>
+    <div class="pc-data" aria-live="polite">
+      <div data-show="pumpkin">
+<div class="pc-num"><span data-en="18,766">18.766</span></div>
+<span class="pc-source" data-en="Estimated pumpkin plant count from colour imagery">Geschat aantal pompoenplanten op basis van kleurenbeelden</span>
+<dl class="pc-measures">
+<div><dt><span data-en="Colour image resolution">Resolutie kleurenbeeld</span></dt><dd><span data-en="0.5 cm/px">0,5 cm/px</span></dd></div>
+<div><dt><span data-en="Multispectral estimate">Multispectrale schatting</span></dt><dd><span data-en="13,452 plants">13.452 planten</span></dd></div>
+</dl>
+<p><span data-en="Orange circles mark possible seedlings. The two methods pick up different amounts of vegetation. Check a few rows in the field for weeds and missed plants.">Oranje cirkels markeren mogelijke kiemplanten. De twee methoden herkennen niet evenveel vegetatie. Controleer enkele rijen in het veld op onkruid en gemiste planten.</span></p>
+</div>
+<div data-show="lupine" hidden>
+        <div class="pc-num"><span data-en="120,263">120.263</span></div>
+        <span class="pc-source" data-en="lupin plants detected across the field">lupineplanten geteld op het hele perceel</span>
+        <dl class="pc-measures">
+          <div><dt><span data-en="Field size">Oppervlakte</span></dt><dd><span data-en="1.00 ha">1,00 ha</span></dd></div>
+          <div><dt><span data-en="Average density">Gem. dichtheid</span></dt><dd><span data-en="12.0 plants/m²">12,0 planten/m²</span></dd></div>
+        </dl>
+        <p><i class="pc-dot"></i><span data-en="Each orange dot marks one detected plant. Follow a row to see where the spacing changes.">Elke oranje stip markeert één herkende plant. Volg een rij om te zien waar de afstand tussen planten verandert.</span></p>
+        <p><span data-en="Check a few rows in the field to see whether small seedlings were missed.">Controleer enkele rijen in het veld om te zien of kleine kiemplanten zijn gemist.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('count');
+ const frame=root.querySelector('.pc-image'), control=frame.querySelector('.pc-zoom');
+ const zoom=enabled=>{
+   frame.classList.toggle('pc-large',enabled);
+   control.setAttribute('aria-expanded',String(enabled));
+   control.querySelectorAll('span').forEach((el,i)=>el.hidden=i!==Number(enabled));
+ };
+ frame.addEventListener('click',()=>zoom(!frame.classList.contains('pc-large')));
+ root.querySelectorAll('[data-crop]').forEach(button=>button.addEventListener('click',()=>{
+   root.querySelectorAll('[data-crop]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+   root.querySelectorAll('[data-show]').forEach(el=>el.hidden=el.dataset.show!==button.dataset.crop);
+   zoom(false);
+ }));
+})();
+</script>
+<style>
+#height{padding:clamp(54px,6.6vw,102px) var(--pad);background:var(--ink);color:var(--ivory)}
+#height .eyebrow{color:var(--lime)}
+#height h2{margin:17px 0;font-size:clamp(36px,4.2vw,58px);letter-spacing:-.052em;line-height:1.04;font-weight:400;text-wrap:balance}
+#height .intro{color:#d5e0d6;line-height:1.55;font-size:clamp(16px,1.3vw,20px);max-width:70ch;margin:0 0 34px}
+.height-layout{display:grid;grid-template-columns:1.19fr 1fr;gap:clamp(32px,5vw,86px);align-items:center}
+.height-photo{display:block;width:100%;position:relative;cursor:zoom-in;border-radius:16px;overflow:hidden}
+.height-photo img{width:100%;height:auto;aspect-ratio:1.55;display:block;object-fit:cover}
+.height-photo .enlarge{left:auto;right:15px;background:#102b22de;border:1px solid #fff4}
+#height figcaption{font-size:13px;color:#c0d0c8;line-height:1.5;margin:12px 0 0}
+#height h3{font-size:clamp(22px,2.1vw,34px);line-height:1.2;font-weight:400;letter-spacing:-.04em}
+.height-total{font-size:15px;margin-top:8px;color:#c3d6c9}
+.height-band{display:flex;gap:3px;margin:25px 0 18px;height:17px;border-radius:5px;overflow:hidden}
+.height-band span{background:var(--color);flex:var(--n)}
+#height table{border-collapse:collapse;width:100%;text-align:right;font-size:clamp(16px,1.35vw,22px);font-variant-numeric:tabular-nums}
+#height td,#height th{padding:13px 0;border-bottom:1px solid #ffffff30;white-space:nowrap}
+#height th{font-size:13px;font-weight:400;color:#c4d5c9}
+#height tr>:first-child{text-align:left}
+#height td:first-child:before{content:"";display:inline-block;width:11px;height:11px;margin-right:10px;border-radius:50%;background:var(--color);vertical-align:.05em}
+.height-advice{display:flex;gap:13px;font-size:16px;line-height:1.55;margin-top:25px;color:#e3eddf}
+.height-advice:before{content:"↗";font:24px/1.1 Arial;color:var(--lime)}
+#count .to-height{margin-top:19px;display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#346334;border-bottom:1px solid #72956a;padding:0 0 4px}
+
+@media(max-width:930px){.height-layout{grid-template-columns:1fr;gap:26px}#height .intro{margin-bottom:25px}.height-photo img{aspect-ratio:1.8}}
+@media(max-width:500px){#height table{font-size:15px}#height th{font-size:12px}#height td:first-child:before{width:9px;height:9px;margin-right:6px}.height-photo img{aspect-ratio:1.42}}
+</style>
+<section id="height" aria-labelledby="height-title">
+  <div class="eyebrow" data-en="Plant height">Planthoogte</div>
+  <h2 id="height-title" data-en="How evenly is the barley growing?">Hoe gelijkmatig groeit de gerst?</h2>
+  <p class="intro" data-en="We estimate the height of individual plants from drone images. The colours show where shorter and taller plants grow side by side or in clusters.">Met dronebeelden schatten we de hoogte van afzonderlijke planten. De kleuren laten zien waar lage en hoge planten door elkaar staan en waar ze groepen vormen.</p>
+  <div class="height-layout">
+    <figure>
+      <button class="height-photo" type="button" aria-label="Zoom">
+        <img src="height-barley.jpg" alt="Gerst · geschatte planthoogte / Barley · estimated plant height" width="1150" height="810" loading="lazy">
+        <span class="enlarge" aria-hidden="true">⤢</span>
+      </button>
+      <figcaption data-en="Detail of the barley field. Each dot represents one plant, coloured by estimated height.">Detail van het gerstperceel. Elke stip is één plant. De kleur geeft de geschatte hoogte aan.</figcaption>
+    </figure>
+    <div style="--short:#e1606c;--mid:#fcf4aa;--tall:#5eb3d1">
+      <h3 data-en="Estimated plant height">Geschatte planthoogte</h3>
+      <p class="height-total" data-en="242,015 barley plants across 1.08 ha">242.015 gerstplanten op 1,08 ha</p>
+      <div class="height-band" aria-hidden="true"><span style="--n:85854;--color:var(--short)"></span><span style="--n:78548;--color:var(--mid)"></span><span style="--n:77613;--color:var(--tall)"></span></div>
+      <table>
+        <thead><tr><th scope="col" data-en="Height">Hoogte</th><th scope="col" data-en="Plants">Planten</th><th scope="col" data-en="Share">Aandeel</th></tr></thead>
+        <tbody>
+          <tr style="--color:var(--short)"><td data-en="&lt; 2.9 cm">&lt; 2,9 cm</td><td data-en="85,854">85.854</td><td data-en="35.47%">35,47%</td></tr>
+          <tr style="--color:var(--mid)"><td data-en="2.9–3.9 cm">2,9–3,9 cm</td><td data-en="78,548">78.548</td><td data-en="32.46%">32,46%</td></tr>
+          <tr style="--color:var(--tall)"><td data-en="&gt; 3.9 cm">&gt; 3,9 cm</td><td data-en="77,613">77.613</td><td data-en="32.07%">32,07%</td></tr>
+        </tbody>
+      </table>
+      <p class="height-advice" data-en="Start where red dots cluster. Measure a few plants there and compare them with plants in a nearby patch with more blue dots.">Begin waar u veel rode stippen bij elkaar ziet. Meet er een paar planten en vergelijk ze met planten op een plek in de buurt met meer blauwe stippen.</p>
+    </div>
+  </div>
+</section>
+<section id="end">
+<div id="potatoes">
+<div class="eyebrow" data-en="Potatoes · field inspection">Aardappelen · veldcontrole</div>
+<h2 data-en="Gaps in your potato rows?">Gaten in uw aardappelrijen?</h2>
+<p class="desc" data-en="We mark breaks in the rows on a map. In the field, check whether plants are emerging late or missing. We also assess emergence in onions and carrots. Ask us about other crops.">We markeren onderbrekingen in de rijen op een kaart. In het veld controleert u of de planten later opkomen of ontbreken. Ook bij uien en wortelen brengen we de opkomst in kaart. Andere gewassen zijn mogelijk in overleg.</p>
+<a class="cta" href="#contact" data-en="Discuss a potato field">Bespreek uw aardappelperceel</a></div>
+<ol id="walk">
+<li><div><b data-en="Choose a field">Kies een perceel</b><p data-en="Tell us the variety, planting date and area. Together we select the right moment before rows close.">Geef het ras, de pootdatum en de oppervlakte door. We kiezen samen een moment voordat de rijen sluiten.</p></div></li>
+<li><div><b data-en="Find the gaps">Bekijk de onderbrekingen</b><p data-en="We compare the aerial image with nearby rows and mark stretches that look less uniform.">We vergelijken op de luchtfoto aangrenzende rijen en markeren waar de opkomst minder gelijkmatig lijkt.</p></div></li>
+<li><div><b data-en="Check on foot">Controleer in het veld</b><p data-en="Compare a marked stretch with a uniform row of the same length. Check the soil for shoots that have yet to emerge.">Vergelijk een gemarkeerd stuk met een even lang stuk in een gelijkmatige rij. Kijk of er nog scheuten onder de grond zitten.</p></div></li>
+</ol></section>
+<section id="contact"><div><div class="eyebrow">Contact</div><h2><span data-en="Tell us about your field.">Vertel ons over uw perceel.</span></h2><p><span data-en="Tell us what you grow and what you see in the field. We use your details to respond to your enquiry.">Vertel ons welk gewas u teelt en wat u op het perceel ziet. We gebruiken uw gegevens om uw aanvraag te beantwoorden.</span></p>
 <a href="tel:+31657628202">+31 6 57628202</a> · <a href="mailto:info@aerolytix.nl">info@aerolytix.nl</a></div>
 <form id="inquiry" method="post" action="https://formsubmit.co/info@aerolytix.nl">
 <input type="hidden" name="_url" value="https://aerolytix.nl/">
 <input type="hidden" name="_subject" value="Aerolytix | Perceelscan / Field enquiry">
 <input type="hidden" name="_next" value="https://aerolytix.nl/?request=sent#contact">
 <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
-<p id="confirmation" role="status" hidden>Bedankt voor uw aanvraag. We nemen contact met u op via e-mail.|Thank you for your enquiry. We’ll get in touch by email.</p>
-<label>Naam|Name<input name="name" autocomplete="name" maxlength="80" required></label>
+<p id="confirmation" role="status" hidden><span data-en="Thank you for your enquiry. We’ll get in touch by email.">Bedankt voor uw aanvraag. We nemen contact met u op via e-mail.</span></p>
+<label><span data-en="Name">Naam</span><input name="name" autocomplete="name" maxlength="80" required></label>
 <label>E-mail<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
-<label>Plaats of postcode|Town or postcode<input name="location" maxlength="100" required></label>
-<label>Gewas en oppervlakte (ha)|Crop and area (ha)<input name="crop" maxlength="120" required></label>
-<label>Wat wilt u onderzoeken?|What would you like to check?<textarea name="message" rows="3" maxlength="1000"></textarea></label>
-<button type="submit" class="btn">Bekijk aanvraag|Review request</button></form></section>
-<footer><strong>Aerolytix</strong><a href="mailto:info@aerolytix.nl">info@aerolytix.nl</a><a href="tel:+31657628202">+31 6 57628202</a><a href="#">↑</a></footer>
-<dialog id="report"><button onclick="report.close()" aria-label="Close">×</button><div class="tag">Aerolytix / Demo</div><h3>Veldrapport · Aardappelen|Field report · Potatoes</h3><p>01　In het noordoosten valt een zone met lagere NDVI samen met gaten in de rijen.|01　In the northeast, a lower NDVI zone overlaps with gaps in the rows.</p><p>02　Vergelijk het aantal planten op tien meter rij in deze zone met een gelijk stuk in het groene midden van het perceel.|02　Count plants along ten metres of row here and compare with the same length in the green centre of the field.</p><p>03　Controleer ook de bodemvochtigheid. De kaart alleen verklaart de oorzaak niet.|03　Check soil moisture too. The map alone cannot establish the cause.</p><button class="link" onclick="window.print()">Afdrukken / PDF|Print / PDF</button></dialog>
-<dialog id="preview"><button type="button" aria-label="Close" onclick="preview.close()">×</button><h3>Uw aanvraag|Your enquiry</h3><p id="summary"></p>
-<p class="note">FormSubmit verwerkt uw aanvraag en bewaart de gegevens 30 dagen. Na het verzenden kan een beveiligingscontrole volgen.|FormSubmit processes your enquiry and stores the details for 30 days. You may be asked to complete a security check.</p>
-<button class="btn" type="button" id="sendRequest">Aanvraag versturen|Send enquiry</button>
-<button type="button" class="link" style="float:none;font-size:15px;margin-left:10px" onclick="preview.close()">Wijzigen|Edit</button>
-</dialog>
+<label><span data-en="Town or postcode">Plaats of postcode</span><input name="location" maxlength="100" required></label>
+<label><span data-en="Crop and area (ha)">Gewas en oppervlakte (ha)</span><input name="crop" maxlength="120" required></label>
+<label><span data-en="What would you like to check?">Wat wilt u onderzoeken?</span><textarea name="message" rows="3" maxlength="1000"></textarea></label>
+<button type="submit" class="cta"><span data-en="Review request">Bekijk aanvraag</span></button></form></section>
+<dialog id="preview"><button type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button><h3><span data-en="Your enquiry">Uw aanvraag</span></h3><p id="summary"></p>
+<p class="note"><span data-en="FormSubmit processes your enquiry and stores the details for 30 days. You may be asked to complete a security check.">FormSubmit verwerkt uw aanvraag en bewaart de gegevens 30 dagen. Na het verzenden kan een beveiligingscontrole volgen.</span></p>
+<button class="cta" type="button" id="sendRequest"><span data-en="Send enquiry">Aanvraag versturen</span></button>
+<button type="button" class="link" style="float:none;font-size:15px;margin-left:10px" onclick="this.closest('dialog').close()"><span data-en="Edit">Wijzigen</span></button></dialog></main>
+<footer><a href="#top" class="logo">Aerolytix</a><div class="identifier" data-en="Original survey data">Originele meetgegevens</div><a href="mailto:info@aerolytix.nl">info@aerolytix.nl</a></footer>
+<dialog id="full"><img alt=""><button aria-label="Close">×</button></dialog>
 <script>
-const $=q=>document.querySelector(q),walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),words=[];
-while(walker.nextNode()){let t=walker.currentNode;if(t.parentNode.tagName!='SCRIPT'&&t.data.includes('|'))words.push([t,t.data.split('|')])}
-let en=0,hero=$('h1').innerHTML,mapTitle=$('#maps h2').innerHTML;
-function translate(){words.forEach(([t,a])=>t.data=a[en]);document.documentElement.lang=en?'en':'nl';$('h1').innerHTML=en?'Where does your crop<br><em>need attention?</em>':hero;$('#maps h2').innerHTML=en?'One field,<br>two views.':mapTitle;lang.textContent=en?'EN / NL':'NL / EN'}
-lang.onclick=()=>{en=1-en;translate()};translate()
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const inquiryForm=document.querySelector('#inquiry'), review=document.querySelector('#preview')
 inquiryForm.onsubmit=e=>{
  e.preventDefault()
@@ -110,7 +315,7 @@ inquiryForm.onsubmit=e=>{
   el.value=el.value.trim()
   if(!el.reportValidity())return
  }
- const body=fields.map(i=>i.parentNode.firstChild.data+' — '+i.value).join('\n')
+ const body=fields.map(i=>i.parentNode.firstChild.textContent+' — '+i.value).join('\n')
  document.querySelector('#summary').textContent=body
 
  review.showModal()
@@ -127,75 +332,90 @@ if(new URLSearchParams(location.search).get('request')==='sent'){
  document.querySelector('#confirmation').hidden=false
  history.replaceState(null,'',location.pathname+'#contact')
 }
-for(let c of [rgb,nd]){
-let w=c.width=960,h=c.height=600,ctx=c.getContext('2d'),im=ctx.createImageData(w,h)
-for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-let x=i/w,y=j/h,r=i+j*.47+4*Math.sin(y*4),noise=Math.random(),z=Math.exp(-((x-.74)**2*58+(y-.29)**2*36))+.85*Math.exp(-((x-.23)**2*45+(y-.72)**2*30))+.085*Math.sin(x*32+y*14)+.055*Math.cos(y*41-x*31)+.03*Math.sin(x*160+y*70),a=Math.max(0,Math.min(1,z)),line=Math.cos(r*.39),d=r%242,track=d<6||Math.abs(d-35)<3,f=track?.46:.76+.33*noise+.15*line
-let col=c==rgb?(line+noise*.75<2*a-.52?[153,115,72]:[79,128,40]):[32+Math.min(210,a*355),138+105*a-134*a*a,75-52*a]
-for(let k=0;k<3;k++)im.data[4*(j*w+i)+k]=col[k]*(c==rgb?f:.9+f*.12);im.data[4*(j*w+i)+3]=255}
-ctx.putImageData(im,0,0)}
-slide.oninput=()=>{bar.style.left=slide.value+'%';nd.style.clipPath='inset(0 0 0 '+slide.value+'%)'};slide.oninput()
-let weedMode=false
-function mode(b){
- weedMode=b
- document.querySelectorAll('#demo .count').forEach(e=>e.hidden=b)
- document.querySelectorAll('#demo .weeds').forEach(e=>e.hidden=!b)
- document.querySelectorAll('.modes button').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===Number(b))))
- $('#marks').checked=true;drawPlot()
+const lines=all('[data-en]').map(el=>[el,el.textContent,el.dataset.en]);
+let en=0,layer=1,comparing=false,photo=0;
+function tr(s){return s.split('|')[en]||s.split('|')[0]}
+function showPhoto(n){
+  photo=(n+2)%2;heroLink();
+  all('.field-photo img').forEach((el,i)=>el.hidden=i!==photo);
+  all('.photo-details').forEach((el,i)=>el.hidden=i!==photo);
+  $('.photo-index').textContent='0'+(photo+1)+' / 02';
 }
-function drawPlot(){
- const g=$('#plot').getContext('2d'),on=$('#marks').checked
- let seed=711,rand=()=>((seed=seed*16807%2147483647)/2147483647)
- g.fillStyle='#624b36';g.fillRect(0,0,960,480)
- for(let y=0;y<480;y++){g.fillStyle='rgba(20,12,4,'+(.22+.17*Math.cos(y*Math.PI/30)+rand()*.07)+')';g.fillRect(0,y,960,1)}
- for(let i=0;i<58000;i++){g.fillStyle=rand()<.5?'#e7b88933':'#150b0344';g.fillRect(rand()*960,rand()*480,rand()*6,rand()*3)}
- function plant(x,y,r){
- for(let j=0;j<12;j++){let t=j*2.4+rand()*.4,l=r*(1-j*.044)*(.8+rand()*.42)
- g.beginPath();g.ellipse(x+Math.cos(t)*l*.52,y+Math.sin(t)*l*.52,l*.58,l*.29,t,0,7);g.fillStyle='hsl('+(82+rand()*22)+' 53% '+(20+j*2+rand()*9)+'%)';g.fill();g.strokeStyle='#1b351d66';g.lineWidth=1;g.stroke()}}
- function ring(x,y,r,col){g.beginPath();g.arc(x,y,r,0,7);g.lineWidth=3;g.strokeStyle=col;g.stroke()}
- for(let i=0;i<96;i++){
- let x=i%12*80+40+rand()*10-5,y=Math.floor(i/12)*60+28+rand()*5,gap=[6,18,32,49,66,79].includes(i)
- if(!gap)plant(x,y,16+rand()*8)
- if(on&&!weedMode){if(gap){g.lineWidth=3;g.strokeStyle='#ffb65c';g.strokeRect(x-19,y-19,38,38)}else ring(x,y,25,'#cdfc69')}}
- for(let [x,y,r] of [[169,120,31],[760,120,55],[480,300,38],[862,420,29]]){
- for(let j=0;j<r/2;j++)plant(x+(rand()-.5)*r*1.35,y+(rand()-.5)*r*.68,5+rand()*7)
- if(on&&weedMode)ring(x,y,r,'#ff898d')}
+all('.photo-nav button').forEach((btn,i)=>btn.onclick=()=>showPhoto(photo+(i?1:-1)));
+function heroLink(){
+ const link=$('.hero-count');
+ link.href=photo?'#count':'#height';
+ link.textContent=tr(photo?'Planttelling|Plant counting':'Planthoogte|Plant height');
 }
-drawPlot()
-function growthView(crop){
- document.querySelectorAll(' #growth button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===crop)))
- document.querySelectorAll('.observation').forEach((el,k)=>el.hidden=k!==crop)
- const palette=[[217,126,51],[246,215,102],[147,191,80],[49,131,68],[9,70,53]]
- ;['#early','#late'].forEach((id,t)=>{
- const g=$(id).getContext('2d'),img=g.createImageData(640,400)
- for(let y=0;y<400;y++)for(let x=0;x<640;x++){
- let d=x-.24*y,patch=crop?Math.exp(-(((d-354)/34)**2)):Math.exp(-(((x-219)/103)**2+((y-235)/70)**2))
- let v=.64+.15*t-patch*(crop?.29+.09*t:.29-.25*t)+.024*Math.sin(x/48+y/27)+.013*Math.sin(y/13-x/22)+.014*Math.cos(d*.59)-.048*(Math.cos(d*.083)>.93)+.013*Math.sin(x*731+y*987)
- let f=Math.max(0,Math.min(3.999,(v-.3)*4/.6)),k=Math.floor(f),p=4*(640*y+x)
- for(let ch=0;ch<3;ch++)img.data[p+ch]=palette[k][ch]*(1-f+k)+palette[k+1][ch]*(f-k)
- img.data[p+3]=255}
- g.putImageData(img,0,0);g.beginPath()
- if(crop)g.ellipse(402,200,53,186,-.236,0,Math.PI*2)
- else g.ellipse(219,235,118,86,0,0,Math.PI*2)
- g.lineWidth=6;g.strokeStyle='#14332677';g.stroke();g.lineWidth=3;g.strokeStyle='white';g.stroke()
- })
+$('.hero-count').onclick=()=>{if(photo) $('#count [data-crop="lupine"]').click()};
+const photoFrame=$('.field-photo');
+let startX=0,startY=0;
+photoFrame.addEventListener('touchstart',ev=>{startX=ev.touches[0].clientX;startY=ev.touches[0].clientY},{passive:true});
+photoFrame.addEventListener('touchend',ev=>{
+  const dx=ev.changedTouches[0].clientX-startX,dy=ev.changedTouches[0].clientY-startY;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5)showPhoto(photo+Math.sign(-dx))
+},{passive:true});
+const layers=[
+ {src:'g-012.png',value:'1,16 cm/px|1.16 cm/px',unit:'RGB-resolutie|RGB resolution',
+  title:'Rijsporen in het gras|Tracks in the grass',
+  desc:'Op de luchtfoto lijkt de grasmat bijna overal even dicht. Langs de westkant ziet u de haag en de sporen van landbouwmachines.|The grass looks dense and even across most of the aerial photo. Look for the hedge on the western edge and the tracks left by machinery.',
+  tip:'Volg een rijspoor tot aan de kopakker. Vergelijk die plek met de NDVI-kaart om te zien waar de grasmat dunner lijkt.|Follow a track to the headland. Compare that spot with the NDVI map to see where the grass appears thinner.'},
+ {src:'g-013.png',value:'0,733|0.733',unit:'Gemiddelde NDVI|Mean NDVI',
+  title:'De randen vallen op|The field edges stand out',
+  desc:'Op 3,7% van het begroeide oppervlak ligt de NDVI onder 0,50. De lagere waarden liggen vooral op de kopakkers en in de rijsporen.|NDVI is below 0.50 on 3.7% of the vegetated area. The lower readings are mostly on headlands and along wheel tracks.',
+  tip:'Begin op de kopakker. Vergelijk daar de dichtheid van het gras met een plek in het groene midden van de kaart.|Start at the headland. Compare grass density there with a spot in the green centre of the map.'},
+ {src:'g-015.png',value:'16,7 °C|16.7 °C',unit:'Mediane gewastemperatuur|Median canopy temperature',
+  title:'Waar is het gras warmer?|Where is the grass warmer?',
+  desc:'De gele plekken zijn warmer dan de paarse. Op dit perceel ligt 96% van de gemeten gewastemperaturen tussen 13,4 en 20,9 °C.|Yellow areas are warmer than purple ones. On this field, 96% of the canopy temperature readings fall between 13.4 and 20.9 °C.',
+  tip:'Bekijk een warme plek ook op de luchtfoto. Kale grond kan warmer zijn dan gras. Controleer het bodemvocht ter plaatse.|Check a warm patch on the aerial photo. Bare soil can be warmer than grass. Check soil moisture on the ground.'}
+];
+function render(){
+  const item=layers[layer],img=$('#layer');
+  if(img.getAttribute('src')!==item.src)img.src=item.src;
+  img.alt=tr('Grasland|Grassland')+' · '+all('#layers button')[layer].textContent;
+  $('#layerTitle').textContent=tr(item.title);
+  $('#insight').textContent=tr(item.desc);
+  $('#takeaway').textContent=tr(item.tip);
+  $('#page').textContent=tr('Grasland|Grassland');
+  $('#area').textContent=tr('4,11 ha|4.11 ha');
+  $('#number').textContent=tr(item.value);
+  $('#unit').textContent=tr(item.unit);
+  all('#layers button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===layer&&!comparing)));
+  $('.viz').hidden=comparing;
+  $('#compare').hidden=!comparing;
+  $('#maps .bottom').hidden=!comparing;
+  $('.compare-toggle').setAttribute('aria-pressed',String(comparing));
+  $('#compare-label').textContent=tr(comparing?'Terug naar de NDVI-kaart|Back to the NDVI map':'Vergelijk RGB en NDVI|Compare RGB and NDVI');
 }
-growthView(0)
-function waterView(m){
- document.querySelectorAll('#water button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===m)))
- document.querySelectorAll('.hydro').forEach((el,k)=>el.hidden=k!==m)
- const pal=[[41,57,132],[54,140,202],[112,213,190],[255,229,137],[241,133,68],[178,45,71]]
- ;['#visibleMap','#heatMap'].forEach((id,t)=>{
- let g=$(id).getContext('2d'),img=g.createImageData(640,400)
- for(let y=0;y<400;y++)for(let x=0;x<640;x++){
- let d=x-.24*y,z=m?Math.exp(-(((d-401)/51)**4)):Math.exp(-(((d-130)/110)**2+((y-267)/75)**2)),p=4*(640*y+x)
- let v=Math.sin(x/41+y/21)*.12+Math.cos(d*.59)*.09+.06*Math.sin(578*x+839*y)+.19*(Math.cos(d*.083)>.93)
- let f=Math.max(0,Math.min(4.99,(m?2+2.55*z:3-2.8*z)+v)),k=Math.floor(f)
- let row=.87-v+.1*Math.cos(d*1.18),rgb=[(91+z*(m?25:-19))*row,(131-20*z)*row,(46+z*13)*row]
- for(let j=0;j<3;j++)img.data[p+j]=t?pal[k][j]*(1-f+k)+pal[k+1][j]*(f-k):rgb[j]
- img.data[p+3]=255}
- g.putImageData(img,0,0);g.beginPath();g.ellipse(m?449:194,m?200:267,m?61:117,m?184:86,-.236,0,Math.PI*2);g.strokeStyle='white';g.lineWidth=3;g.stroke()
- })
+$('.compare-toggle').onclick=()=>{comparing=!comparing;layer=1;render();if(comparing&&matchMedia('(max-width:910px)').matches)$('#compare').scrollIntoView({block:'center'})};
+all('#layers button').forEach((el,i)=>el.onclick=()=>{layer=i;comparing=false;render()});
+function lang(){
+  document.documentElement.lang=en?'en':'nl';
+  document.title=tr('Aerolytix — Droneanalyse voor de akkerbouw|Aerolytix — Drone surveys for arable farms');
+  lines.forEach(a=>a[0].textContent=a[1+en]);heroLink();
+  all('.photo-nav button').forEach((btn,i)=>btn.setAttribute('aria-label',tr(i?'Volgende foto|Next photo':'Vorige foto|Previous photo')));
+  $('.height-photo').setAttribute('aria-label',tr('Vergroot de hoogtekaart|Enlarge the plant height map'));
+  $('.viz').setAttribute('aria-label',tr('Kaart vergroten|Enlarge map'));
+  $('#full button').setAttribute('aria-label',tr('Sluiten|Close'));
+  render()
 }
-waterView(0)
-</script></html>
+$('#language').onclick=()=>{en=1-en;lang()};if(new URLSearchParams(location.search).get('lang')==='en')en=1;lang()
+$('.burger').onclick=()=>$('.burger').setAttribute('aria-expanded',String($('nav').classList.toggle('open')))
+$('nav').onclick=()=>{$('nav').classList.remove('open');$('.burger').setAttribute('aria-expanded','false')}
+all('.viz,.height-photo').forEach(btn=>btn.onclick=()=>{
+ const img=$('#full img'),src=btn.querySelector('img');
+ img.src=src.src;img.alt=src.alt;$('#full').showModal()
+});
+$('#full button').onclick=()=>$('#full').close()
+$('#full').onclick=e=>{if(e.target===$('#full'))$('#full').close()}
+$('#compare input').oninput=e=>$('#compare').style.setProperty('--at',e.target.value+'%')
+async function loadMap(sel,path,region,black){
+ const img=new Image();img.src=path;await img.decode()
+ const ctx=$(sel).getContext('2d');ctx.drawImage(img,...region,0,0,993,1082)
+ const px=ctx.getImageData(0,0,993,1082),d=px.data
+ for(let i=0;i<d.length;i+=4){if(black?d[i]+d[i+1]+d[i+2]<10:d[i]+d[i+1]+d[i+2]>760)d[i+3]=0}
+ ctx.putImageData(px,0,0)
+}
+loadMap('#mapA','g-012.png',[13,12,1196,1336],true)
+loadMap('#mapB','g-013.png',[13,12,993,1082],false)
+</script></body></html>
